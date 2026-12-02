@@ -75,7 +75,7 @@ main{padding-block:28px 56px}
 .ans{width:42px;height:42px;border-radius:12px;background:var(--sea);color:#fff;display:grid;place-items:center;font:600 20px Newsreader,serif;grid-row:span 2}
 .q b{font-weight:600}
 .q p{margin:0;color:var(--mut)}
-.note{font-size:14px;color:var(--mut);margin-top:10px}
+.note{font-size:14px;color:var(--mut);margin-top:10px}.recado{margin-top:16px;padding:14px 16px;border-left:3px solid var(--coral);border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--coral) 8%,transparent);font-size:15px;line-height:1.6;color:var(--ink)}.recado b{color:var(--coralink)}
 .cheat{background:linear-gradient(135deg,#0f5c56,#1f8f7f);color:#f2fbf8;border:0}
 .cheat p,.cheat li{color:#d9f4ee}
 .cheat h4{color:#fff}
@@ -180,9 +180,9 @@ section:not([hidden]) .grid2>*:nth-child(n+4),section:not([hidden]) .tips>*:nth-
 .intro .ring{position:absolute;left:50%;bottom:6px;width:210px;height:210px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(159,227,214,.35),rgba(159,227,214,.05) 60%,transparent 70%);box-shadow:0 0 0 1px rgba(255,255,255,.14) inset}
 .intro .bob{position:absolute;inset:0;animation:yoyobob 3.2s ease-in-out infinite}
 @keyframes yoyobob{50%{transform:translateY(-7px)}}
-.intro .ava img{position:absolute;left:50%;bottom:0;max-width:100%;max-height:100%;transform:translateX(-50%) scale(.6);opacity:0;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));transition:opacity .25s ease}
-.intro .ava img.on{opacity:1;animation:yoyopop .6s cubic-bezier(.3,1.5,.5,1) forwards}
-@keyframes yoyopop{0%{transform:translateX(-50%) scale(.6) rotate(-8deg)}60%{transform:translateX(-50%) scale(1.07) rotate(3deg)}100%{transform:translateX(-50%) scale(1) rotate(0)}}
+.intro .ava img{position:absolute;left:50%;bottom:0;max-width:100%;max-height:100%;transform:translateX(-50%);opacity:0;transition:opacity .25s ease}
+.intro .ava img.on{opacity:1;animation:yoyopop .7s ease-out both}
+@keyframes yoyopop{0%{opacity:0;transform:translateX(-50%) translateY(14px)}100%{opacity:1;transform:translateX(-50%) translateY(0)}}
 .intro .burst{position:absolute;left:50%;top:40%;width:0;height:0}
 .intro .burst i{position:absolute;width:9px;height:9px;border-radius:2px;opacity:0;animation:conf 1.1s cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
@@ -285,7 +285,7 @@ section:not([hidden]) .grid2>*:nth-child(n+4),section:not([hidden]) .tips>*:nth-
 .hstats span{font-size:13px;color:#9fe3d6}
 .hava{position:relative;height:300px}
 .hava .glow{position:absolute;left:50%;top:52%;width:230px;height:230px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(159,227,214,.35),transparent 68%)}
-.hava img{position:absolute;left:50%;bottom:10px;height:250px;transform:translateX(-50%);filter:drop-shadow(0 16px 22px rgba(0,0,0,.35));animation:bob 3.4s ease-in-out infinite}
+.hava img{position:absolute;left:50%;bottom:10px;height:250px;transform:translateX(-50%);animation:bob 3.4s ease-in-out infinite}
 .hava .chip{position:absolute;font-size:13px;font-weight:600;color:#0b4a45;background:#fff;padding:7px 12px;border-radius:99px;box-shadow:0 8px 20px rgba(0,0,0,.2);white-space:nowrap;animation:chip 5s ease-in-out infinite}
 .hava .c1{left:-30px;top:70px}.hava .c2{right:-60px;top:190px;animation-delay:-1.6s}.hava .c3{left:-20px;bottom:30px;animation-delay:-3.2s}
 @keyframes chip{50%{transform:translateY(-8px) rotate(-2deg)}}
@@ -352,9 +352,10 @@ section:not([hidden]) .grid2>*:nth-child(n+4),section:not([hidden]) .tips>*:nth-
 <div class="lead"><div><h2>Dicas de quem já trabalha na área</h2><p>Sou engenheira de software no Itaú, faço a faculdade junto com o trabalho e passei por estágio em dados antes de ser efetivada. Estas são as coisas que eu queria ter ouvido antes.</p></div></div>
 
 <div class="card story"><span class="pill">Como eu consegui meu primeiro estágio</span><h3>Um projeto que tinha de tudo</h3>
-<p>No começo eu não sabia exatamente o que queria. Então criei um case completo, um sistema de monitoramento de risco operacional bancário, em que eu precisei fazer um pouco de cada coisa: front-end, back-end, banco de dados, análise de dados, machine learning e até um assistente com IA.</p>
+<p>No começo eu não sabia exatamente o que queria. Então criei um case completo, o <b style="color:var(--ink)">Monitoramento de Risco Operacional</b>, um sistema bancário em que eu precisei fazer um pouco de cada coisa: front-end, back-end, banco de dados, análise de dados, machine learning e até um assistente com IA.</p>
 <p>Isso foi muito versátil. Como meu objetivo era entrar no mercado, qualquer vaga que aparecesse, de dados, back-end ou desenvolvimento, eu conseguia mostrar alguma parte desse projeto. Foi muito por causa dele que eu consegui minha primeira vaga de estágio no Itaú.</p>
 <div class="stack"><span>React</span><span>FastAPI</span><span>Python</span><span>PostgreSQL</span><span>Random Forest</span><span>Chatbot com IA</span><span>Deploy na Vercel</span></div>
+<div class="recado"><b>Um recado:</b> seu primeiro projeto não precisa ser perfeito, e você não precisa estar pronto nem saber muito. Hoje eu olho para o meu e vejo erros e coisas que faria diferente, mas só enxergo isso porque um dia eu decidi começar. Foi essa atitude que me colocou no mercado. E tenho certeza de que daqui a alguns anos vou olhar para a minha eu de 2026 e pensar: nossa, como eu aprendi. É assim mesmo, a gente não precisa esperar estar pronto.</div>
 <p style="margin-top:14px"><a class="btn" href="https://github.com/leticiagiovannalopez/monitoramento-risco-operacional" target="_blank" rel="noopener">Ver o projeto no GitHub</a></p>
 </div>
 
@@ -401,10 +402,10 @@ No final, me entregue o currículo otimizado em PDF e uma lista curta do que eu 
 
 <div class="sec" style="margin-top:22px"><h3>Apresentação para entrevista: leve a sua história, não só o currículo</h3>
 <p style="margin:-4px 0 6px">O currículo mostra o que você fez. A apresentação mostra quem você é: o que aprendeu em cada experiência e por que está pronta para a vaga. Aqui estão as duas que eu usei de verdade, uma no estágio, quando eu tinha pouca experiência, e outra na efetivação, já com um ano de mercado, junto com a estratégia por trás de cada uma. Use como inspiração para montar a sua, do seu jeito.</p>
-<p style="margin:0 0 14px">Se quiser, toque em <b style="color:var(--ink)">Baixar</b> para guardar e usar como referência.</p>
+
 <div class="exs">
-<div class="card"><span class="pill">Começando, pouca experiência</span><h4>Entrevista do estágio</h4><p>Foi a apresentação que eu usei quando ainda tinha pouca experiência. Ela conta a minha história, de onde eu vim e o que cada ano me ensinou, e termina no projeto pessoal que me ajudou a entrar na área.</p><p>Usei essa mesma apresentação duas vezes: quando eu ainda estava fora do banco e entrei em análise de dados, na área de operações de consórcio, e depois, quando quis mudar para engenharia de dados. Deu certo nas duas.</p><p><a class="btn ghost" href="ap-leticia-estagio.html">Ver apresentação</a> <a class="btn ghost" href="ap-leticia-estagio-download.html" data-dl="Apresentacao_estagio_Yoyo.html">Baixar</a></p></div>
-<div class="card"><span class="pill">Já tem experiência na área</span><h4>Efetivação em backend</h4><p>Essa foi a que eu levei para a efetivação, já com um ano de experiência. Ela é mais técnica e direta: mostra o que eu entreguei, os resultados e como eu investigo um problema em produção.</p><p>Ela não nasceu pronta. Ao longo de umas 10 entrevistas, fui percebendo onde eu ainda precisava crescer, o que ajustar na minha comunicação e como mostrar melhor o valor técnico das minhas entregas. Foi daí que veio a ideia de mostrar como eu trabalho: em vez de só listar o que fiz, eu explico, passo a passo, como investigo e resolvo um problema em produção.</p><p><a class="btn ghost" href="ap-leticia.html">Ver apresentação</a> <a class="btn ghost" href="ap-leticia.html" data-dl="Apresentacao_efetivacao_Yoyo.html">Baixar</a></p></div>
+<div class="card"><span class="pill">Começando, pouca experiência</span><h4>Entrevista do estágio</h4><p>Foi a apresentação que eu usei quando ainda tinha pouca experiência. Ela conta a minha história, de onde eu vim e o que cada ano me ensinou, e termina no projeto pessoal que me ajudou a entrar na área.</p><p>Usei essa mesma apresentação duas vezes: quando eu ainda estava fora do banco e entrei em análise de dados, na área de operações de consórcio, e depois, quando quis mudar para engenharia de dados. Deu certo nas duas.</p><p><a class="btn ghost" href="ap-leticia-estagio.html">Ver apresentação</a></p></div>
+<div class="card"><span class="pill">Já tem experiência na área</span><h4>Efetivação em backend</h4><p>Essa foi a que eu levei para a efetivação, já com um ano de experiência. Ela é mais técnica e direta: mostra o que eu entreguei, os resultados e como eu investigo um problema em produção.</p><p>Ela não nasceu pronta. Ao longo de umas 10 entrevistas, fui percebendo onde eu ainda precisava crescer, o que ajustar na minha comunicação e como mostrar melhor o valor técnico das minhas entregas. Foi daí que veio a ideia de mostrar como eu trabalho: em vez de só listar o que fiz, eu explico, passo a passo, como investigo e resolvo um problema em produção.</p><p><a class="btn ghost" href="ap-leticia.html">Ver apresentação</a></p></div>
 </div></div>
 <div class="sec" style="margin-top:22px"><h3>O que eu destaquei em cada uma</h3>
 <div class="grid2 strat">
