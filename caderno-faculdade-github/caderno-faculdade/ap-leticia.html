@@ -1,0 +1,781 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+<title>Trajetória Backend Letícia Lopez</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: uma apresentação em slides lida como um tópico Kafka. Cada etapa é uma mensagem (offset),
+   o trilho inferior é a partição, e o "lag" mostra quantas mensagens ainda faltam até o fim. */
+:root {
+  color-scheme: dark;
+  --ink: #0d0b13;
+  --ink-2: #14111c;
+  --ink-3: #1b1725;
+  --line: #2b2638;
+  --paper: #ece8f2;
+  --muted: #9a94a8;
+  --brass: #b9a1f2;
+  --brass-soft: rgba(185, 161, 242, 0.16);
+  --stream: #8f86b0;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+html, body { height: 100%; }
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+* { box-sizing: border-box; }
+::selection { background: var(--brass); color: var(--ink); }
+
+.app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(150,110,240,0.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(110,80,190,0.10), transparent 60%),
+    var(--ink);
+}
+
+/* ---------- header ---------- */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-block: 18px 10px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.top .topic { color: var(--paper); }
+.top .topic b { color: var(--brass); font-weight: 500; }
+.meta { display: flex; gap: 18px; font-variant-numeric: tabular-nums; }
+.meta .lag b { color: var(--brass); font-weight: 500; }
+
+/* ---------- stage ---------- */
+.stage { position: relative; min-height: 0; }
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-y: auto;
+  padding-block: 12px 24px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(28px);
+  transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1), visibility 0s linear .55s;
+}
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1), visibility 0s;
+}
+.slide.is-past { transform: translateX(-28px); }
+.inner {
+  margin: auto;
+  width: 100%;
+  max-width: 1080px;
+  display: grid;
+  gap: 28px;
+}
+
+/* ---------- type ---------- */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.eyebrow .when { color: var(--muted); }
+h1, h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: 132px; }
+h2 { font-size: 68px; }
+h1 em, h2 em { font-style: italic; color: var(--brass); }
+.lede {
+  font-size: 20px;
+  color: var(--paper);
+  max-width: 62ch;
+  margin: 0;
+  opacity: .92;
+}
+.small { color: var(--muted); font-size: 14px; }
+p { margin: 0; }
+
+/* ---------- cover ---------- */
+.cover .inner { gap: 36px; }
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+.cover-meta span::before { content: "▸ "; color: var(--brass); }
+.hint {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.hint kbd {
+  font-family: var(--mono);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: var(--paper);
+}
+
+/* ---------- two column ---------- */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.split > * { min-width: 0; display: grid; gap: 22px; align-content: start; }
+
+/* message payload (a etapa como mensagem) */
+.payload {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.75;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px 20px;
+  color: var(--muted);
+  overflow-x: auto;
+  white-space: pre;
+}
+.payload .k { color: var(--stream); }
+.payload .s { color: var(--paper); }
+.payload .n { color: var(--brass); }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.list li {
+  display: grid;
+  grid-template-columns: 14px minmax(0,1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+.list li::before {
+  content: "";
+  width: 7px; height: 7px;
+  border: 1px solid var(--brass);
+  transform: rotate(45deg) translateY(-2px);
+}
+.list b { font-weight: 600; color: var(--paper); }
+
+/* figures */
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.fig { background: var(--ink-2); padding: 20px; display: grid; gap: 6px; }
+.fig .num {
+  font-family: var(--display);
+  font-size: 48px;
+  line-height: 1;
+  color: var(--brass);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.fig .lbl { font-size: 14px; color: var(--muted); line-height: 1.45; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+/* ---------- pipeline diagram ---------- */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.node {
+  position: relative;
+  padding: 18px 18px 18px 20px;
+  background: var(--ink-2);
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.node + .node { border-left: 1px solid var(--line); }
+.node + .node::before {
+  content: "";
+  position: absolute;
+  left: -7px; top: 50%;
+  width: 12px; height: 12px;
+  background: var(--ink-2);
+  border-top: 1px solid var(--brass);
+  border-right: 1px solid var(--brass);
+  transform: translateY(-50%) rotate(45deg);
+}
+.node .step { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--stream); }
+.node .what { font-weight: 600; }
+.node .how { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.obs {
+  margin-top: -1px;
+  border: 1px solid var(--line);
+  border-top: 1px dashed var(--stream);
+  border-radius: 0 0 6px 6px;
+  padding: 12px 20px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--ink);
+}
+.obs b { color: var(--brass); font-weight: 500; }
+.flowwrap { display: grid; }
+.flowwrap .flow { border-radius: 6px 6px 0 0; }
+
+/* ---------- method ---------- */
+.method { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; counter-reset: m; }
+.method li { background: var(--ink-2); padding: 20px; display: grid; gap: 8px; align-content: start; counter-increment: m; }
+.method li::before {
+  content: "0" counter(m);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--brass);
+}
+.method b { font-weight: 600; }
+.method span { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+/* ---------- closing ---------- */
+.close .inner { gap: 32px; }
+.goals { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; border-top: 1px solid var(--line); padding-top: 24px; }
+.goals div { display: grid; gap: 6px; min-width: 0; }
+.goals b { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 24px; color: var(--paper); }
+.goals span { font-size: 14px; color: var(--muted); }
+.contact { display: flex; flex-wrap: wrap; gap: 10px 28px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.contact span { user-select: all; color: var(--paper); }
+.lagzero { font-family: var(--mono); font-size: 13px; color: var(--brass); letter-spacing: .06em; }
+
+/* ---------- rail (a partição) ---------- */
+.rail {
+  padding-block: 10px 16px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  gap: 18px;
+  align-items: center;
+}
+.track { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: start; }
+.track::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 7px;
+  height: 1px;
+  background: var(--line);
+}
+.track .fill {
+  position: absolute;
+  left: 0; top: 7px;
+  height: 1px;
+  background: var(--brass);
+  transition: width .6s cubic-bezier(.2,.7,.2,1);
+}
+.dot {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+.dot i {
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  transition: border-color .3s, background .3s, box-shadow .3s;
+}
+.dot.done i { border-color: var(--brass); background: var(--ink-3); }
+.dot.now i { border-color: var(--brass); background: var(--brass); box-shadow: 0 0 0 5px var(--brass-soft); }
+.dot.now { color: var(--paper); }
+.dot:hover { color: var(--paper); }
+.dot:focus-visible, .nav:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px; border-radius: 4px; }
+.nav {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--paper);
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+  transition: border-color .2s, color .2s;
+}
+.nav:hover { border-color: var(--brass); color: var(--brass); }
+.nav:disabled { opacity: .3; cursor: default; border-color: var(--line); color: var(--paper); }
+
+.method.four { grid-template-columns: repeat(4, minmax(0,1fr)); }
+@media not all { .method.four { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media not all { .method.four { grid-template-columns: minmax(0,1fr); } }
+.method li span, .card .how, .node .how { overflow-wrap: break-word; }
+
+/* ---------- entregas ---------- */
+.deliv { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.card { background: var(--ink-2); padding: 22px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card .num { font-family: var(--display); font-size: 36px; line-height: 1.05; color: var(--brass); font-variant-numeric: lining-nums; }
+.card b { font-weight: 600; font-size: 17px; }
+.card .how { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.card .stack { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--stream); text-transform: uppercase; }
+@media not all { .deliv { grid-template-columns: minmax(0,1fr); } }
+
+/* ---------- responsive ---------- */
+@media not all {
+  .split { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .flow { grid-template-columns: minmax(0,1fr); }
+  .node + .node { border-left: 0; border-top: 1px solid var(--line); }
+  .node + .node::before { left: 24px; top: -7px; transform: rotate(135deg); }
+  .method { grid-template-columns: minmax(0,1fr); }
+  .goals { grid-template-columns: minmax(0,1fr); gap: 18px; }
+}
+@media not all {
+  .top { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .slide, .rail { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .meta .off { display: none; }
+  .dot span { display: none; }
+  .dot.now span { display: block; position: absolute; top: 22px; white-space: nowrap; }
+  .rail { padding-block: 10px 30px; gap: 12px; }
+  .figs { grid-template-columns: minmax(0,1fr); }
+  .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide.is-active, .track .fill, .dot i { transition: none; transform: none; }
+}
+/* ---------- acabamento delicado ---------- */
+:root { --r: 18px; --r-sm: 12px; }
+.figs, .method, .deliv, .flow {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  gap: 12px;
+}
+.fig, .method li, .card, .node {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: linear-gradient(180deg, var(--ink-3), var(--ink-2));
+}
+.flowwrap .flow { border-radius: 0; }
+.node + .node { border-left: 1px solid var(--line); }
+.node + .node::before {
+  content: "→";
+  left: -12px;
+  top: 50%;
+  width: 12px; height: auto;
+  background: none;
+  border: 0;
+  transform: translateY(-50%);
+  color: var(--brass);
+  font-size: 12px;
+  text-align: center;
+  line-height: 1;
+}
+.obs {
+  margin-top: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  padding: 10px 20px;
+  text-align: center;
+}
+.payload { border-radius: var(--r-sm); }
+.list li::before {
+  width: 6px; height: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brass);
+  transform: translateY(-3px);
+}
+.method li::before { font-size: 26px; }
+@media not all {
+  .node + .node { border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
+  .node + .node::before { content: "↓"; left: 50%; top: -12px; transform: translateX(-50%); height: 12px; }
+  .obs { border-radius: var(--r); }
+}
+
+.note {
+  color: #a9d3df;
+  background: rgba(111, 139, 152, 0.12);
+  border: 1px solid rgba(169, 211, 223, 0.35);
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.note b { font-weight: 700; color: #cbe8f0; }
+
+/* ---------- responsivo fino ---------- */
+.stage { overflow: hidden; }
+@media not all {
+  .top { padding-block: 12px 4px; }
+  .slide { padding-block: 6px 12px; }
+  .inner { gap: 18px; }
+  .cover .inner, .close .inner { gap: 24px; }
+  h1 { font-size: 104px; }
+  h2 { font-size: 50px; }
+  .lede { font-size: 17px; }
+  .split { gap: 36px; }
+  .split > * { gap: 16px; }
+  .fig, .card, .method li, .node { padding: 14px 18px; }
+  .fig .num { font-size: 38px; }
+  .card .num { font-size: 30px; }
+  .method li { gap: 6px; }
+  .method li::before { font-size: 22px; }
+  .list { gap: 10px; }
+  .rail { padding-block: 6px 10px; }
+  .obs { padding: 8px 18px; }
+}
+@media not all {
+  h2 { font-size: 40px; }
+  .lede { font-size: 16px; line-height: 1.5; }
+  .method span, .card .how, .node .how, .fig .lbl { font-size: 13px; }
+}
+@media not all {
+  .fig, .card, .method li, .node { padding: 16px 18px; border-radius: 16px; }
+  h1 { font-size: 64px; }
+  h2 { font-size: 40px; }
+  .lede { font-size: 16px; }
+  .inner { gap: 20px; }
+  .eyebrow { font-size: 11px; gap: 8px; }
+}
+
+@media not all {
+  .stage::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 28px;
+    background: linear-gradient(transparent, var(--ink));
+    pointer-events: none;
+  }
+}
+
+.match { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 18px; }
+.match .m { background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.match b { font-weight: 600; font-size: 15px; color: var(--paper); }
+.match span { font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.match i { font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; justify-self: start; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.match i.ok { color: var(--brass); background: var(--brass-soft); border-color: transparent; }
+@media not all { .match { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media not all { .match { grid-template-columns: minmax(0,1fr); } }
+.flow.five { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.figs.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+@media not all {
+  .flow.five { grid-template-columns: minmax(0,1fr); }
+  .figs.three { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+<style>
+html,body{height:100%}
+body{overflow:hidden}
+.deckwrap{position:fixed;inset:0;overflow:hidden;background:var(--ink)}
+.app{position:absolute!important;left:50%;top:50%;width:1600px;height:900px!important;transform:translate(-50%,-50%);transform-origin:center center}
+</style>
+<script>
+(function(){function fit(){var a=document.getElementById('app');if(!a)return;var s=Math.min(innerWidth/1600,innerHeight/900);a.style.transform='translate(-50%,-50%) scale('+s+')'}
+addEventListener('resize',fit);addEventListener('DOMContentLoaded',fit);addEventListener('load',fit);setTimeout(fit,0)})();
+</script>
+
+<div class="deckwrap"><div class="app" id="app">
+  <header class="top">
+    <div class="topic">Letícia Lopez · <b>Trajetória</b></div>
+    <div class="meta">
+      <span class="lag"><b id="off">1</b> de <span id="total">10</span></span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+
+    <!-- 00 capa -->
+    <section class="slide cover is-active" data-label="início" aria-label="Capa">
+      <div class="inner">
+        <div class="eyebrow">Apresentação de trajetória</div>
+        <h1>Letícia <em>Lopez</em></h1>
+        <p class="lede">Hoje construo integrações e APIs no Itaú Unibanco. Aqui eu conto como cheguei até aqui e o que venho construindo no caminho.</p>
+        <div class="cover-meta">
+          <span>Nascida na Espanha</span>
+        </div>
+        <div class="tags" style="margin-top:18px"><span class="tag">Arquitetura orientada a eventos</span><span class="tag">Kafka</span><span class="tag">APIs REST</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">AWS</span><span class="tag">Bancos relacionais e NoSQL</span><span class="tag">Observabilidade</span><span class="tag">Engenharia de prompt com IA</span></div>
+        <div class="hint">Use <kbd>←</kbd> <kbd>→</kbd> ou o trilho abaixo para navegar</div>
+      </div>
+    </section>
+
+    <!-- 01 origem -->
+    <section class="slide" data-label="origem" aria-label="Origem">
+      <div class="inner">
+        <div class="eyebrow">Antes da tecnologia</div>
+        <div class="split">
+          <div>
+            <h2>Como tudo <em>começou</em></h2>
+            <p class="lede">A tecnologia entrou na minha vida pela curiosidade: aprendi sozinha, construindo projetos, até a programação virar a minha profissão.</p>
+          </div>
+          <div>
+            <p class="small">O que aprendi por conta própria</p>
+            <div class="tags"><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">Java</span></div>
+            <p class="small" style="margin-top:22px">Primeira experiência: desenvolvedora full stack na Dexos, meu primeiro contato com esse mundo</p>
+            <div class="tags"><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">Vue.js</span><span class="tag">Vuetify</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Docker</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 itaú primeira área -->
+    <section class="slide" data-label="mar/26" aria-label="Itaú, primeira área">
+      <div class="inner">
+        <div class="eyebrow">Itaú Unibanco <span class="when">mar – jun 2026 · Consórcio de Imóveis, Operações</span></div>
+        <h2>Chegada ao <em>Itaú</em></h2>
+        <p class="lede">Todas as entregas foram iniciativas próprias, identificadas e desenvolvidas de forma autônoma.</p>
+        <div class="deliv">
+          <div class="card">
+            <span class="num">R$ 42 mil/mês</span>
+            <b>IA de Análise de Laudos</b>
+            <span class="how">API com agentes de IA e OCR analisando laudos imobiliários, com 96% de assertividade.</span>
+            <span class="stack">Node.js · Express · React</span>
+          </div>
+          <div class="card">
+            <span class="num">3h → 2 min</span>
+            <b>Report Semanal Valyo</b>
+            <span class="how">Pipeline que cruza, limpa e unifica bases e gera o relatório semanal.</span>
+            <span class="stack">Python · AWS</span>
+          </div>
+          <div class="card">
+            <span class="num">3h/mês → 2 min</span>
+            <b>Dashboard de Indicadores</b>
+            <span class="how">Script único que gera os dados do dashboard, sem consolidação manual.</span>
+            <span class="stack">Python · automação</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ia: prompt -->
+    <section class="slide" data-label="IA" aria-label="Engenharia de prompt com IA">
+      <div class="inner">
+        <div class="eyebrow">Engenharia de prompt com IA <span class="when">IA de Análise de Laudos</span></div>
+        <h2>Agentes de IA com regras de <em>negócio</em></h2>
+        <p class="lede">Uma API em Node.js que recebe os documentos de um imóvel, usa um agente de IA para cada documento, um agregador que compara tudo e aponta divergências, e um agente que corrige erros pontuais de OCR.</p>
+        <div class="flowwrap">
+          <div class="flow">
+            <div class="node"><span class="step">extrai</span><span class="what">Leitura do texto</span><span class="how">PDF ou OCR, com caminhos alternativos se falhar</span></div>
+            <div class="node"><span class="step">analisa</span><span class="what">Agentes de IA</span><span class="how">Um prompt especializado por documento</span></div>
+            <div class="node"><span class="step">confere</span><span class="what">Regras em código</span><span class="how">A IA trabalha dentro de uma matriz de regras</span></div>
+            <div class="node"><span class="step">entrega</span><span class="what">Relatório</span><span class="how">Resultado pronto para a área de negócio</span></div>
+          </div>
+          <div class="obs">Nova tentativa com espera crescente, falha parcial em vez de total e <b>rastreio por identificador nos logs</b></div>
+        </div>
+        <div class="figs three">
+          <div class="fig"><span class="num">96%</span><span class="lbl">de assertividade</span></div>
+          <div class="fig"><span class="num">R$ 42 mil</span><span class="lbl">por mês de redução estimada de custo</span></div>
+          <div class="fig"><span class="num">5</span><span class="lbl">agentes: 3 por documento, 1 agregador e 1 que corrige erros pontuais de OCR</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 trabalho atual -->
+    <section class="slide" data-label="jul/26" aria-label="Integrações em produção">
+      <div class="inner">
+        <div class="eyebrow">Engenharia de Dados <span class="when">desde jul 2026</span></div>
+        <h2>Integrações em <em>produção</em></h2>
+        <p class="lede">Meu time cuida das comunicações transacionais do banco. Estamos na reta final da migração da Pega para a Digibee, e eu construo, do começo ao fim, as integrações que levam essas informações até o cliente.</p>
+        <div class="flowwrap">
+          <div class="flow">
+            <div class="node"><span class="step">consome</span><span class="what">Tópicos Kafka</span><span class="how">Eventos de pagamentos, Pix, cartões e cash management</span></div>
+            <div class="node"><span class="step">enriquece</span><span class="what">APIs do banco</span><span class="how">Chamadas que completam cada mensagem</span></div>
+            <div class="node"><span class="step">transforma</span><span class="what">Pipe na Digibee</span><span class="how">Monta o JSON no formato certo</span></div>
+            <div class="node"><span class="step">entrega</span><span class="what">Comunicação ao cliente</span><span class="how">Em até 2 segundos, sem perder dado</span></div>
+          </div>
+          <div class="obs">Tudo acompanhado no <b>Grafana</b>, com alertas para agir antes de virar problema</div>
+        </div>
+        <div class="figs">
+          <div class="fig"><span class="num">70+</span><span class="lbl">alertas criados para tópicos Kafka que antes eram monitorados manualmente</span></div>
+          <div class="fig"><span class="num">30+</span><span class="lbl">integrações construídas e corrigidas em produção durante a migração</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 método -->
+    <section class="slide" data-label="método" aria-label="Como eu investigo">
+      <div class="inner">
+        <div class="eyebrow">Como eu trabalho</div>
+        <h2 style="font-size:52px">Como eu investigo um problema em <em>produção</em></h2>
+        <p class="lede" style="margin-top:6px">Quando um dado some no caminho</p>
+        <ol class="method">
+          <li><b>Buscar evidência</b><span>Pego uma execução real e comparo a requisição que entrou com a resposta que saiu.</span></li>
+          <li><b>Origem ou integração?</b><span>Separo o que já veio vazio da origem do que entrou preenchido e se perdeu no caminho.</span></li>
+          <li><b>Reproduzir</b><span>Executo o fluxo com o mesmo payload e acompanho o log componente por componente.</span></li>
+          <li><b>Achar a causa</b><span>Um campo renomeado e chamado pelo nome antigo, ou uma chamada de API que não retornou.</span></li>
+          <li><b>Corrigir e validar</b><span>Rodo de novo com o mesmo payload e confirmo que o campo sai preenchido.</span></li>
+          <li><b>Subir com segurança</b><span>Homologação, revisão de um sênior e subida para produção por GMUD.</span></li>
+        </ol>
+        <p class="note"><b>Nem sempre é um campo perdido.</b> Às vezes a causa é mais específica, como um tratamento na chamada de uma API. Já aconteceu comigo.</p>
+        <p class="small">Aprendi a investigar o que parece óbvio. Na maioria das vezes, a resposta está em comparar o que entrou com o que saiu.</p>
+      </div>
+    </section>
+
+    <!-- 06 aprendizado -->
+    <section class="slide" data-label="estudos" aria-label="Aprendizado contínuo">
+      <div class="inner">
+        <div class="eyebrow">Estudos <span class="when">2026</span></div>
+        <div class="split">
+          <div>
+            <h2>O que venho <em>estudando</em></h2>
+            <ul class="list">
+              <li><span><b>Engenharia de Software</b> na Universidade Cruzeiro do Sul.</span></li>
+              <li><span><b>AWS Certified AI Practitioner</b> (AIF-C01), obtida em setembro de 2026.</span></li>
+              <li><span><b>AWS Certified Cloud Practitioner</b> (CLF-C02), na sequência.</span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="small">Projetos de estudo</p>
+            <p class="lede" style="font-family:var(--display);font-size:28px;line-height:1.15">Aprendo construindo</p>
+            <p class="small">Também desenvolvo projetos nos meus estudos, para colocar em prática o que aprendo. Se quiserem conhecer, posso compartilhar meu GitHub.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 próximo -->
+    <section class="slide close" data-label="próximo" aria-label="Próximo passo">
+      <div class="inner">
+        <div class="eyebrow">Próximo passo</div>
+        <h2>Seguir crescendo em <em>backend</em></h2>
+        <p class="lede">Quero continuar contribuindo e construindo sistemas confiáveis, que funcionam bem mesmo quando algo dá errado, com cada vez mais autonomia.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="rail" aria-label="Navegação da apresentação">
+    <button class="nav" id="prev" aria-label="Etapa anterior">←</button>
+    <div class="track" id="track"><div class="fill" id="fill"></div></div>
+    <button class="nav" id="next" aria-label="Próxima etapa">→</button>
+  </nav>
+</div>
+
+</div>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var track = document.getElementById('track');
+  var fill = document.getElementById('fill');
+  var off = document.getElementById('off');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var last = slides.length - 1;
+  document.getElementById('total').textContent = slides.length;
+  var current = 0;
+
+  var dots = slides.map(function (s, i) {
+    var b = document.createElement('button');
+    b.className = 'dot';
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Ir para ' + s.getAttribute('aria-label'));
+    b.innerHTML = '<i></i><span>' + s.dataset.label + '</span>';
+    b.addEventListener('click', function () { go(i); });
+    track.appendChild(b);
+    return b;
+  });
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function go(i) {
+    i = Math.max(0, Math.min(last, i));
+    current = i;
+    slides.forEach(function (s, k) {
+      s.classList.toggle('is-active', k === i);
+      s.classList.toggle('is-past', k < i);
+      s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      if (k === i) s.scrollTop = 0;
+    });
+    dots.forEach(function (d, k) {
+      d.classList.toggle('now', k === i);
+      d.classList.toggle('done', k < i);
+      d.setAttribute('aria-current', k === i ? 'step' : 'false');
+    });
+    var colW = 100 / slides.length;
+    fill.style.width = 'calc(' + (colW * i) + '% )';
+    fill.style.left = (colW / 2) + '%';
+    off.textContent = i + 1;
+    prev.disabled = i === 0;
+    next.disabled = i === last;
+    try { history.replaceState(null, '', '#e' + i); } catch (e) {}
+  }
+
+  prev.addEventListener('click', function () { go(current - 1); });
+  next.addEventListener('click', function () { go(current + 1); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) { e.preventDefault(); go(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+    else if (e.key === 'Home') { go(0); }
+    else if (e.key === 'End') { go(last); }
+  });
+
+  var sx = null, sy = null;
+  var stage = document.getElementById('stage');
+  stage.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) go(current + (dx < 0 ? 1 : -1));
+    sx = sy = null;
+  }, { passive: true });
+
+  var start = 0;
+  var m = /^#e(\d+)$/.exec(location.hash || '');
+  if (m) start = parseInt(m[1], 10) || 0;
+  go(start);
+})();
+</script>
+
+
+<a id="voltar-caderno" href="/#mercado" style="position:fixed;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));z-index:2147483647;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(20,20,26,.78);color:#fff;border:1px solid rgba(255,255,255,.22);font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .4s">&larr; Voltar ao caderno</a>
+<script>(function(){var a=document.getElementById('voltar-caderno');var cameFromCaderno=false;try{cameFromCaderno=sessionStorage.getItem('caderno-pos')!==null}catch(e){}a.addEventListener('click',function(e){if(cameFromCaderno&&history.length>1){e.preventDefault();history.back()}});['click','mousedown','touchstart','touchend','pointerdown','pointerup'].forEach(function(t){a.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});var t;function w(){a.style.opacity=1;clearTimeout(t);t=setTimeout(function(){a.style.opacity=.35},3000)}['mousemove','touchstart','keydown'].forEach(function(e){addEventListener(e,w,{passive:true})});w();})();</script>
+</body></html>

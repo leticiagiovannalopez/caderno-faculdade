@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Letícia Lopez · Entrevista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+<style>
+:root{--or:#FF6200;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Roboto,Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none}
+#deck{position:fixed;inset:0;overflow:hidden;background:#000}
+#stage{position:absolute;left:50%;top:50%;width:960px;height:540px;transform-origin:center;overflow:hidden;background:#000}
+.el{position:absolute;opacity:0;will-change:transform,opacity,left,top,width,height}
+img.el{object-fit:fill;display:block}
+.sq{border:4.5px solid var(--or);border-radius:31%;background:transparent}
+.sq.fill{background:var(--or)}
+.grad{background:linear-gradient(90deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.9) 85%,#000 94%)}
+.title{font-weight:700;font-size:44px;line-height:1.1;white-space:nowrap}
+.ag{display:flex;align-items:center;gap:14px;font-weight:700;font-size:15px;white-space:nowrap}
+.ag i{width:21px;height:20px;background:var(--or);border-radius:30%;flex:none}
+.ag.l{flex-direction:row-reverse}
+.agline{border-left:2px dashed #fff}
+.oi{display:flex;gap:16px;align-items:flex-start}
+.oi.r{flex-direction:row-reverse;text-align:right}
+.oi .pic{width:102px;height:102px;border-radius:30%;background-size:cover;background-position:center;position:relative;flex:none;overflow:hidden}
+.oi .pic b{position:absolute;left:6px;top:6px;font-size:11px;font-weight:700;background:rgba(0,0,0,.45);padding:1px 5px;border-radius:6px;display:flex;gap:4px;align-items:center}
+.oi .pic b img{width:12px;height:12px}
+.oi h4{margin:4px 0 2px;font-size:16px;font-weight:500}.oi h4 strong{font-weight:700}
+.oi p{margin:0;font-size:11.5px;line-height:1.3;max-width:175px;color:#ddd}
+.oi.r p{margin-left:auto}
+.oi .yr{margin-top:12px;font-size:14px;font-weight:700}
+.card{position:absolute}
+.card .tab{position:absolute;left:0;top:0;width:96px;height:96px;background:var(--or);border-radius:30%}
+.card .yr{position:absolute;left:3px;top:10px;font-weight:700;font-size:13px;line-height:1.15;width:22px}
+.card .box{position:absolute;left:37px;top:32px;width:176px;height:175px;background:#000;border:1.5px solid var(--or);border-radius:30px;padding:20px 10px 12px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.card h5{margin:0 0 16px;font-size:14px;font-weight:700}
+.card p{margin:0;font-size:10px;font-weight:500;letter-spacing:.22em;line-height:1.45;flex:1}
+.card .hl{margin-top:8px;font-size:11px;font-weight:700;line-height:1.3}
+.card .hl em{font-style:normal;color:var(--or)}
+.big{font-weight:700;font-size:88px;line-height:1;white-space:nowrap}
+.bg{background:#0F172A}.hdr{background:#1E293B}
+.spot{border:2px solid #e3262f;box-shadow:0 0 0 3000px rgba(0,0,0,.62);border-radius:2px}
+.spot.soft{border-color:transparent;border-radius:12px}
+.huge{font-weight:900;font-size:150px;line-height:1;white-space:nowrap;text-align:center;letter-spacing:-.01em}
+.oline line{stroke:var(--or);stroke-width:1.5}
+/* controles */
+#ui{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;transition:opacity .4s;z-index:9}
+#ui.hide{opacity:0}
+#ui button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;height:38px;min-width:38px;padding:0 12px;font:500 13px Roboto,sans-serif;cursor:pointer}
+#ui button:hover{border-color:var(--or)}
+#ui span{font:500 12px Roboto,sans-serif;color:#aaa;min-width:48px;text-align:center}
+#bar{position:fixed;left:0;bottom:0;height:3px;background:var(--or);transition:width .5s;z-index:9}
+@media (prefers-reduced-motion:reduce){.el{transition-duration:.01ms!important;transition-delay:0s!important}}
+</style></head><body>
+<div id="deck"><div id="stage">
+  <img class="el" id="logo" src="img-itau.webp" alt="Logo do Itaú">
+  <div class="el sq fill" id="blob"></div>
+  <img class="el" id="agphoto" src="img-agenda.webp" alt="">
+  <div class="el grad" id="grad"></div>
+  <div class="el title" id="agtitle">O que veremos?</div>
+  <div class="el agline" id="agline"></div>
+  <div class="el ag l" id="ag1"><i></i>Origem</div>
+  <div class="el ag" id="ag2"><i></i>Trajetória</div>
+  <div class="el ag l" id="ag3"><i></i>Dashboard de Riscos</div>
+  <div class="el ag" id="ag4"><i></i>Estágio no Itaú</div>
+  <img class="el" id="child" src="img-crianca.webp" alt="Letícia criança" style="-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)">
+  <svg class="el oline" id="oline" viewBox="0 0 717 359" preserveAspectRatio="none"><line x1="0" y1="0" x2="717" y2="359"/></svg>
+  <div class="el title" id="ortitle">Origem</div>
+  <div class="el oi" id="o1"><div class="pic" style="background-image:url(img-almeria.webp)"><b>Almería <img src="img-es.webp" alt=""></b></div><div><h4>Nascida na <strong>Espanha</strong></h4><p>Explorei o litoral europeu até os 5 anos</p><div class="yr">2006 – 2011</div></div></div>
+  <div class="el oi r" id="o2"><div class="pic" style="background-image:url(img-taubate.webp)"><b>Taubaté <img src="img-br.webp" alt=""></b></div><div><h4>Chegada ao <strong>Brasil</strong></h4><p>Desafios de uma criança estrangeira no Brasil</p><div class="yr">2012</div></div></div>
+  <img class="el" id="p5" src="img-trajetoria1.webp" alt="Letícia" style="-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)">
+  <img class="el" id="p13" src="img-trajetoria2.webp" alt="Letícia" style="-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)">
+  <div class="el sq" id="sq"></div>
+  <div class="el title" id="trtitle">Trajetória</div>
+  <div class="el card" id="c20"><div class="tab"></div><div class="yr">20 20</div><div class="box"><h5>A saga do Inglês</h5><p>Transformando ociosidade em aprendizado!</p><div class="hl">Inglês <em>Avançado+</em></div></div></div>
+  <div class="el card" id="c21"><div class="tab"></div><div class="yr">20 21</div><div class="box"><h5>Foco</h5><p>Primeira vez lendo a Bíblia inteira</p><div class="hl">Disciplina e Propósito</div></div></div>
+  <div class="el card" id="c22"><div class="tab"></div><div class="yr">20 22</div><div class="box"><h5>Mar Aberto</h5><p>Compartilhando conhecimentos, expandindo habilidades</p><div class="hl">Liderança e Comunicação</div></div></div>
+  <div class="el card" id="c23"><div class="tab"></div><div class="yr">20 23</div><div class="box"><h5>Metas e Desafios</h5><p>Influencer digital</p><div class="hl"><em>+2MI</em> de views no Instagram</div></div></div>
+  <div class="el card" id="c24"><div class="tab"></div><div class="yr">20 24</div><div class="box"><h5>Mundo das Ideias</h5><p>Comunidade e Teologia</p><div class="hl"><em>20+</em> livros lidos</div></div></div>
+  <div class="el card" id="c25"><div class="tab"></div><div class="yr">20 25</div><div class="box"><h5>Grandes Mudanças</h5><p>Pessoas · Livraria · Audiovisual</p><div class="hl">Trabalho em equipe e gestão de pessoas</div></div></div>
+  <div class="el bg" id="bg"></div>
+  <div class="el hdr" id="hdr"></div>
+  <img class="el" id="dash" src="img-dashboard.webp" alt="Dashboard de monitoramento de risco operacional">
+  <img class="el" id="dash2" src="img-dashboard-chat.webp" alt="Dashboard com o botão do assistente de IA">
+  <div class="el spot" id="spot"></div>
+  <img class="el" id="chat" src="img-chat.webp" alt="Assistente de IA do dashboard">
+  <div class="el big" id="dt1">Dashboard</div>
+  <div class="el big" id="dt2">De Riscos</div>
+  <img class="el" id="me" src="img-me.webp" alt="Letícia Lopez">
+  <div class="el big" id="sua">Sua</div>
+  <div class="el big" id="nova">Nova</div>
+  <div class="el huge" id="est">Estagiária</div>
+</div></div>
+<div id="bar"></div>
+<div id="ui"><button id="pv" aria-label="Voltar">‹</button><span id="count">1 / 23</span><button id="nx" aria-label="Avançar">›</button><button id="fs">Tela cheia</button></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+function fit(){const k=Math.min(innerWidth/960,innerHeight/540);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+const SQ=[289,79,380,380];
+const card=(x,y,o)=>[x,y,213,207,o];
+/* cada cena = um slide do PowerPoint. [x, y, largura, altura, opções] em pontos de 960x540.
+   d = duração do Morph (ms), push = transição empurrar, auto = avança sozinho depois de X ms */
+const S=[
+ {d:900,els:{sq:SQ}},
+ {d:2000,els:{sq:SQ,me:[209,-286,563,825]}},
+ {d:2000,els:{sq:[-154,235,380,380,{r:291}],agphoto:[0,0,304,540],grad:[-21,0,351,540],agtitle:[26,15,314,55,{delay:500}],
+   agline:[477,-19,2,588,{wipe:1,delay:600,dur:2100}],ag1:[300,118,166,29,{delay:900}],ag2:[466,227,200,29,{delay:1150}],ag3:[220,340,246,29,{delay:1400}],ag4:[466,449,220,29,{delay:1650}]}},
+ {d:1100,push:1,els:{sq:[642,-62,380,380,{r:43.8}],child:[512,0,447,540],p5:[656,540,303,540,{o:1}],ortitle:[32,10,231,60],
+   oline:[-322,-91,717,359,{wipe:2,delay:300,dur:2100}],o1:[140,125,320,140],o2:[255,276,305,140]}},
+ {d:2000,els:{sq:[669,145,380,380,{r:118.4}],child:[512,-540,447,540,{o:1}],p5:[656,0,303,540],trtitle:[32,10,231,60],blob:[-1074,288,1207,1207,{r:95.8}],c20:card(33,134)}},
+ {d:2000,els:{sq:[669,145,380,380,{r:118.4}],p5:[656,0,303,540],trtitle:[32,10,231,60],blob:[-1074,288,1207,1207,{r:95.8}],c20:card(33,134),c21:card(237,134)}},
+ {d:2000,els:{sq:[669,145,380,380,{r:118.4}],p5:[656,0,303,540],p13:[656,543,390,694,{o:1}],trtitle:[32,10,231,60],blob:[-1074,288,1207,1207,{r:95.8}],c20:card(33,134),c21:card(237,134),c22:card(440,134)}},
+ {d:2000,els:{sq:[669,145,380,380,{r:303.7}],p5:[656,-541,303,540,{o:1}],p13:[656,1,390,694],trtitle:[32,10,231,60],blob:[-1074,288,1207,1207,{r:95.8}],c23:card(33,134,{delay:1600})}},
+ {d:2000,els:{sq:[669,145,380,380,{r:303.7}],p13:[656,1,390,694],trtitle:[32,10,231,60],blob:[-1074,288,1207,1207,{r:95.8}],c23:card(33,134),c24:card(231,134)}},
+ {d:2000,els:{sq:[669,145,380,380,{r:303.7}],p13:[656,1,390,694],trtitle:[32,10,231,60],blob:[-1074,288,1207,1207,{r:95.8}],c23:card(33,134),c24:card(231,134),c25:card(434,134)}},
+ {d:1000,auto:0,els:{sq:[344,134,270,270,{fill:1}],dt1:[-619,150,447,113,{o:1}],dt2:[1317,250,447,113,{o:1}],dash:[1707,-4,876,486,{o:1}]}},
+ {d:1750,auto:3000,els:{sq:[344,134,270,270,{fill:1}],dt1:[119,150,447,113],dt2:[431,250,447,113],dash:[1707,-4,876,486,{o:1}]}},
+ {d:1500,auto:0,els:{sq:[344,134,270,270,{fill:1}],dt1:[-619,150,447,113,{o:1}],dt2:[1317,250,447,113,{o:1}],dash:[1707,-4,876,486,{o:1}]}},
+ {d:1000,els:{sq:[-84,-262,1063,1063,{o:0}],bg:[-20,86,979,481],hdr:[-20,0,979,86],dash:[42,26,876,486]}},
+ {d:1000,els:{bg:[-20,86,979,481],hdr:[-20,0,979,86],dash:[42,26,876,486],spot:[78,86,351,49]}},
+ {d:1000,els:{bg:[-20,86,979,481],hdr:[-20,0,979,86],dash:[42,26,876,486],spot:[78,129,808,113]}},
+ {d:1000,els:{bg:[-20,86,979,481],hdr:[-20,0,979,86],dash:[42,26,876,486],spot:[78,244,483,263]}},
+ {d:1000,els:{bg:[-20,86,979,481],hdr:[-20,0,979,86],dash:[42,26,876,486],spot:[559,244,328,263]}},
+ {d:1000,els:{bg:[-20,86,979,481],hdr:[-20,0,979,86],dash2:[-20,65,979,472]}},
+ {d:1000,els:{bg:[-20,86,979,481],hdr:[-20,0,979,86],dash2:[-20,65,979,472],spot:[898,488,61,47]}},
+ {d:1000,els:{logo:[-348,-558,1656,1656,{o:0}],bg:[-20,86,979,481],hdr:[-20,0,979,86],dash2:[-20,65,979,472],spot:[666,150,280,387,{soft:1}],chat:[666,150,280,387]}},
+ {d:1500,els:{logo:[290,80,379,379]}},
+ {d:1500,els:{logo:[290,80,379,379],me:[295,0,368,540,{delay:600}],sua:[82,132,228,113,{delay:1100}],nova:[664,151,228,113,{delay:1600}],est:[0,331,960,208,{delay:2100}]}}
+];
+const els=[...stage.querySelectorAll('.el')];
+const ease='cubic-bezier(.45,0,.25,1)';
+let i=-1,timer=null;
+const vis={};
+function place(e,s,dur,delay,instant){
+  const [x,y,w,h,o={}]=s;
+  e.style.transition=instant?'none':`left ${dur}ms ${ease},top ${dur}ms ${ease},width ${dur}ms ${ease},height ${dur}ms ${ease},transform ${dur}ms ${ease},opacity ${Math.min(dur,700)}ms ease ${delay}ms,background-color ${dur}ms ease,clip-path ${o.dur||dur}ms ease ${delay}ms,border-color ${dur}ms ease`;
+  Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',transform:`rotate(${o.r||0}deg)`});
+  if(e.id==='sq')e.classList.toggle('fill',!!o.fill);
+  if(e.id==='spot')e.classList.toggle('soft',!!o.soft);
+}
+function go(n,back){
+  n=Math.max(0,Math.min(S.length-1,n));if(n===i)return;
+  clearTimeout(timer);
+  const prev=S[i]||{els:{}},sc=S[n],dur=back?Math.min(sc.d,900):sc.d;
+  els.forEach(e=>{
+    const id=e.id,st=sc.els[id],was=vis[id];
+    if(st){
+      const o=st[4]||{},delay=back?0:(o.delay||0);
+      if(!was){ // entra: começa na posição final (ou à direita, se for push), sem animação
+        const from=sc.push&&!back?[st[0]+960,...st.slice(1)]:st;
+        place(e,from,0,0,true);
+        if(o.wipe&&!back)e.style.clipPath=o.wipe===1?'inset(0 0 100% 0)':'inset(0 100% 100% 0)';
+        e.style.opacity=0;void e.offsetWidth;
+      }
+      place(e,st,dur,delay);
+      e.style.clipPath=o.wipe?'inset(0 0 0 0)':'none';
+      e.style.opacity=o.o===undefined?1:o.o;
+      vis[id]=1;
+    }else if(was){
+      e.style.transition=`opacity ${Math.min(dur,700)}ms ease,left ${dur}ms ${ease}`;
+      if(sc.push&&!back)e.style.left=(parseFloat(e.style.left)-960)+'px';
+      e.style.opacity=0;vis[id]=0;
+    }
+  });
+  i=n;
+  $('count').textContent=`${i+1} / ${S.length}`;
+  $('bar').style.width=`${(i+1)/S.length*100}%`;
+  try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+  if(sc.auto!==undefined&&!back)timer=setTimeout(()=>go(i+1),sc.d+sc.auto);
+}
+const next=()=>go(i+1),prev=()=>go(i-1,true);
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();next()}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+ else if(e.key==='Home')go(0,true);else if(e.key==='End')go(S.length-1);else if(e.key==='f'||e.key==='F')fs()});
+function fs(){try{const d=document,el=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const r=el.requestFullscreen||el.webkitRequestFullscreen;if(r){const p=r.call(el);if(p&&p.catch)p.catch(()=>{})}}}catch(e){}}
+$('fs').onclick=e=>{e.stopPropagation();fs()};$('pv').onclick=e=>{e.stopPropagation();prev()};$('nx').onclick=e=>{e.stopPropagation();next()};
+$('deck').addEventListener('click',e=>{e.clientX<innerWidth/3?prev():next()});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)dx<0?next():prev();tx=null});
+const ui=$('ui');let t;function wake(){ui.classList.remove('hide');clearTimeout(t);t=setTimeout(()=>ui.classList.add('hide'),3000)}
+['mousemove','touchstart','keydown'].forEach(ev=>addEventListener(ev,wake,{passive:true}));wake();
+let h=1;try{h=parseInt(location.hash.slice(1))||1}catch(e){}
+go(Math.max(0,h-1),true);
+})();
+</script>
+<a id="voltar-caderno" href="/#mercado" style="position:fixed;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));z-index:2147483647;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(20,20,26,.78);color:#fff;border:1px solid rgba(255,255,255,.22);font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .4s">&larr; Voltar ao caderno</a>
+<script>(function(){var a=document.getElementById('voltar-caderno');var cameFromCaderno=false;try{cameFromCaderno=sessionStorage.getItem('caderno-pos')!==null}catch(e){}a.addEventListener('click',function(e){if(cameFromCaderno&&history.length>1){e.preventDefault();history.back()}});['click','mousedown','touchstart','touchend','pointerdown','pointerup'].forEach(function(t){a.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});var t;function w(){a.style.opacity=1;clearTimeout(t);t=setTimeout(function(){a.style.opacity=.35},3000)}['mousemove','touchstart','keydown'].forEach(function(e){addEventListener(e,w,{passive:true})});w();})();</script>
+</body></html>
