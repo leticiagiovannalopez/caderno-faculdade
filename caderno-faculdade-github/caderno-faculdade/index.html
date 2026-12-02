@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Caderno da Faculdade</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Caderno da Faculdade</title><meta name="description" content="Tudo o que aprendemos no 1º ano de Engenharia de Software: resumo das matérias, prompts para usar a IA como professora, ideias de projetos e dicas de carreira."><meta property="og:type" content="website"><meta property="og:url" content="https://caderno-yoyo.vercel.app/"><meta property="og:title" content="Caderno da faculdade · Engenharia de Software"><meta property="og:description" content="Resumo das 8 matérias do ano, um prompt para a IA ser sua professora em cada uma, ideias de projetos e dicas de carreira."><meta property="og:image" content="https://caderno-yoyo.vercel.app/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style></head><body>
 
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,7 +114,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 }
 .tour{position:fixed;inset:0;z-index:50}
 .tour .shade{position:absolute;inset:0}
-.spot{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(4,20,19,.72);transition:all .35s ease;pointer-events:none}
+body.touring #guide{visibility:hidden}.spot{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(4,20,19,.72);transition:all .35s ease;pointer-events:none}
 .tcard{position:fixed;width:min(360px,calc(100vw - 32px));background:var(--card);color:var(--ink);border-radius:18px;padding:18px 18px 14px;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:top .35s ease,left .35s ease}
 .tcard h4{font:600 21px Newsreader,serif;margin:0 0 .35rem;letter-spacing:-.01em}
 .tcard p{margin:0;color:var(--mut);font-size:15px}
@@ -124,7 +124,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .tnav .dots i.on{background:var(--coral);width:18px;border-radius:99px}
 .tnav button{min-height:40px;padding:0 14px;border-radius:99px;font:600 14px Inter,sans-serif;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
 .tnav .next{background:var(--sea);border-color:var(--sea);color:#fff}
-@media(max-width:600px){.tcard{left:16px !important;right:16px;width:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));top:auto !important}.guidebtn{padding:0 16px;font-size:14px}}
+@media(max-width:600px){.tcard.up{top:calc(16px + env(safe-area-inset-top,0px)) !important;bottom:auto}.tcard{left:16px !important;right:16px;width:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));top:auto !important}.guidebtn{padding:0 16px;font-size:14px}}
 @media(prefers-reduced-motion:no-preference){
 .hero h1,.hero p,.key{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 .hero p{animation-delay:.12s}.key{animation-delay:.9s}
@@ -173,25 +173,40 @@ section:not([hidden]) .grid2>*:nth-child(n+4),section:not([hidden]) .tips>*:nth-
 .intro .b2{width:38vmax;height:38vmax;background:#ff8a6b;right:-14vmax;bottom:-16vmax;opacity:.32;animation-duration:18s}
 .intro .b3{width:24vmax;height:24vmax;background:#9fe3d6;right:18vw;top:8vh;opacity:.22;animation-duration:11s}
 @keyframes float{to{transform:translate(4vmax,3vmax) scale(1.08)}}
-.intro .box{position:relative;max-width:640px;width:100%}
-.intro .hi{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:clamp(44px,9vw,84px);line-height:1;letter-spacing:-.02em;margin:0 0 26px}
+.intro .box{position:relative;width:100%;max-width:880px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:44px;align-items:start}
+.intro .skip.top{position:absolute;top:max(18px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));z-index:2;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font:500 13px Inter,sans-serif;padding:8px 16px;border-radius:99px;cursor:pointer;text-decoration:none}
+.intro .ava{position:relative;width:250px;height:290px;justify-self:center}
+.intro .chat{min-height:470px}
+.intro .ring{position:absolute;left:50%;bottom:6px;width:210px;height:210px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(159,227,214,.35),rgba(159,227,214,.05) 60%,transparent 70%);box-shadow:0 0 0 1px rgba(255,255,255,.14) inset}
+.intro .bob{position:absolute;inset:0;animation:yoyobob 3.2s ease-in-out infinite}
+@keyframes yoyobob{50%{transform:translateY(-7px)}}
+.intro .ava img{position:absolute;left:50%;bottom:0;max-width:100%;max-height:100%;transform:translateX(-50%) scale(.6);opacity:0;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));transition:opacity .25s ease}
+.intro .ava img.on{opacity:1;animation:yoyopop .6s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes yoyopop{0%{transform:translateX(-50%) scale(.6) rotate(-8deg)}60%{transform:translateX(-50%) scale(1.07) rotate(3deg)}100%{transform:translateX(-50%) scale(1) rotate(0)}}
+.intro .burst{position:absolute;left:50%;top:40%;width:0;height:0}
+.intro .burst i{position:absolute;width:9px;height:9px;border-radius:2px;opacity:0;animation:conf 1.1s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.intro .hi{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:clamp(40px,7vw,72px);line-height:1;letter-spacing:-.02em;margin:0 0 22px;opacity:0;transform:translateY(12px)}
+.intro.play .hi{animation:up .7s cubic-bezier(.2,.7,.2,1) .25s forwards}
+@keyframes up{to{opacity:1;transform:none}}
 .intro .hi .wave{display:inline-block;transform-origin:70% 80%}
-.intro .msg{font-size:clamp(17px,2.4vw,21px);line-height:1.6;color:rgba(255,255,255,.9);margin:0}
-.intro .msg+.msg{margin-top:14px}
-.intro .sig{margin-top:22px;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:22px;color:#9fe3d6}
-.intro .acts{margin-top:34px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.intro .go{border:0;border-radius:999px;background:#fff;color:#0b4a45;font:600 16px Inter,sans-serif;padding:15px 26px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .2s}
-.intro .go:hover{transform:translateY(-2px)}
-.intro .skip{background:none;border:0;color:rgba(255,255,255,.75);font:500 14px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.intro .w{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(10px)}
-.intro.play .w{animation:wordin .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d)*1ms)}
-@keyframes wordin{to{opacity:1;filter:blur(0);transform:none}}
-.intro.play .wave{animation:wordin .6s cubic-bezier(.2,.7,.2,1) calc(var(--d)*1ms) forwards,wave 1.6s ease-in-out calc(var(--d)*1ms + 700ms) 2}
+.intro.play .hi .wave{animation:wave 1.6s ease-in-out .9s 2}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
-.intro .fade{opacity:0;transform:translateY(10px)}
-.intro.play .fade{animation:wordin .7s ease forwards;animation-delay:calc(var(--d)*1ms)}
+.intro .msgs{display:flex;flex-direction:column;gap:10px;min-height:40px}
+.intro .bub{align-self:flex-start;max-width:560px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:12px 16px;border-radius:18px 18px 18px 6px;font-size:clamp(15.5px,2vw,18px);line-height:1.55;color:#fff;animation:bin .45s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes bin{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.intro .dots{display:inline-flex;gap:5px;padding:4px 2px}
+.intro .dots span{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.4;animation:dot 1s infinite}
+.intro .dots span:nth-child(2){animation-delay:.15s}.intro .dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:1;transform:translateY(-3px)}}
+.intro .end{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .5s ease,transform .5s ease}
+.intro .end.show{opacity:1;transform:none;pointer-events:auto}
+.intro .sig{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:24px;color:#9fe3d6}
+.intro .go{border:0;border-radius:999px;background:#fff;color:#0b4a45;font:600 16px Inter,sans-serif;padding:14px 24px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .2s}
+.intro .go:hover{transform:translateY(-2px)}
+@media(max-width:700px){.intro{place-items:start center;padding-top:56px;overflow-y:auto}.intro .box{grid-template-columns:minmax(0,1fr);gap:8px}.intro .ava{width:170px;height:190px}.intro .chat{min-height:0}.intro .ring{width:150px;height:150px}.intro .hi{text-align:left;margin-bottom:16px}}
 .replay{margin-top:10px;background:none;border:0;color:rgba(255,255,255,.8);font:500 13px Inter,sans-serif;cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
-@media (prefers-reduced-motion:reduce){.intro .w,.intro .fade{opacity:1;filter:none;transform:none;animation:none!important}.intro .blob{animation:none}}
+@media (prefers-reduced-motion:reduce){.intro .hi,.intro .bub,.intro .end{animation:none!important;opacity:1!important;transform:none!important}.intro .blob,.intro .bob{animation:none}.intro .ava img.on{animation:none;transform:translateX(-50%)}}
 .discs{display:grid;gap:16px}
 .discs .pill{width:fit-content}
 .discs .kc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}
@@ -206,25 +221,105 @@ section:not([hidden]) .grid2>*:nth-child(n+4),section:not([hidden]) .tips>*:nth-
 .howto p{margin:0;line-height:1.6}
 .howto b{color:var(--ink)}
 .strat ul{margin:10px 0 0;padding-left:18px;display:grid;gap:8px}.strat li{line-height:1.55}.strat li b{color:var(--ink)}
+.foot{border-top:1px solid var(--line);margin-top:24px}
+.foot .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:20px 24px;gap:2px}
+.foot .sig{margin:0;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.foot .name{margin:0 0 10px;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:20px;color:var(--ink)}
+.foot .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.foot a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:12.5px;text-decoration:none;transition:border-color .2s,transform .2s}
+.foot a:hover{border-color:var(--coral);transform:translateY(-1px)}
+.foot svg{width:13px;height:13px;fill:currentColor}
+@media(max-width:600px){.foot .wrap{padding-bottom:76px}}
+.discs .ab{font-size:15.5px;line-height:1.65;margin:6px 0 10px}
+.discs .np{margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--coral);background:color-mix(in srgb,var(--coral) 8%,transparent);border-radius:0 12px 12px 0;line-height:1.6}
+.discs .np b{color:var(--ink)}
+.discs{gap:14px}
+.disc{display:flex;flex-direction:column}
+.disc .meta{margin-bottom:14px}
+.disc .dhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.disc .cnt{font-size:12px;color:var(--mut)}
+.disc h4{margin:8px 0 2px;font-size:19px}
+.disc .ab{max-width:72ch}
+@media(min-width:900px){.discs{grid-template-columns:repeat(2,minmax(0,1fr))}.disc.open{grid-column:1/-1}.disc.open .ab{max-width:none}}
+.disc .tog{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--soft);color:var(--sea2);font:600 14px Inter,sans-serif;padding:10px 16px;border-radius:99px;cursor:pointer;transition:background .2s,border-color .2s}
+.disc .tog:hover{border-color:var(--sea2)}
+.disc .tog svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.disc.open .tog svg{transform:rotate(180deg)}
+.disc .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.disc.open .more{grid-template-rows:1fr}
+.disc .more>.inner{overflow:hidden;min-height:0}
+.disc .kc{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+@media(max-width:640px){
+.disc{padding:18px 16px}
+.disc h4{font-size:17.5px}
+.disc .ab{font-size:15px;line-height:1.6}
+.disc .meta span{font-size:12px}
+.disc .kc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;gap:10px;margin-inline:-16px;padding:2px 16px 8px;scrollbar-width:none}
+.disc .kc::-webkit-scrollbar{display:none}
+.disc .kc div{flex:0 0 78%;scroll-snap-align:start}
+.disc .np{font-size:14.5px}
+}
+@media (prefers-reduced-motion:reduce){.disc .more{transition:none}}
+.exs .win{display:inline-flex;align-items:center;gap:6px;margin:2px 0 4px;padding:4px 10px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--coralink);background:color-mix(in srgb,var(--coral) 12%,transparent);width:fit-content}
+.exs .win::before{content:"\2713";font-weight:700}
+.hero{position:relative;overflow:hidden}
+.hbg{position:absolute;inset:0;pointer-events:none}
+.hbg span{position:absolute;border-radius:50%;filter:blur(50px);opacity:.5;animation:float 16s ease-in-out infinite alternate}
+.hbg .o1{width:420px;height:420px;background:#1f8f7f;left:-120px;top:-160px}
+.hbg .o2{width:360px;height:360px;background:#ff8a6b;right:-120px;bottom:-200px;opacity:.28;animation-duration:20s}
+.hbg .o3{width:220px;height:220px;background:#9fe3d6;right:30%;top:-80px;opacity:.18;animation-duration:12s}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:center}
+.hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9fe3d6;border:1px solid rgba(159,227,214,.35);padding:5px 12px;border-radius:99px;margin-bottom:14px}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.02}
+.hero h1 em{font-style:italic;background:linear-gradient(90deg,#9fe3d6,#ffb199);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .rot{margin:.9rem 0 1.4rem;font-size:clamp(16px,2vw,19px);color:#cfeee7;max-width:none}
+.rw{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.5em}
+.rw b{grid-area:1/1;color:#fff;font-weight:600;transform:translateY(110%);opacity:0;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.rw b.on{transform:none;opacity:1}.rw b.off{transform:translateY(-110%);opacity:0}
+.hcta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.hbtn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:99px;background:#fff;color:#0b4a45;font:600 15px Inter,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .2s}
+.hbtn:hover{transform:translateY(-2px)}
+.hbtn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:none}
+.hstats{display:flex;gap:28px;margin-bottom:10px}
+.hstats b{display:block;font-family:Newsreader,Georgia,serif;font-size:34px;line-height:1;color:#fff}
+.hstats span{font-size:13px;color:#9fe3d6}
+.hava{position:relative;height:300px}
+.hava .glow{position:absolute;left:50%;top:52%;width:230px;height:230px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(159,227,214,.35),transparent 68%)}
+.hava img{position:absolute;left:50%;bottom:10px;height:250px;transform:translateX(-50%);filter:drop-shadow(0 16px 22px rgba(0,0,0,.35));animation:bob 3.4s ease-in-out infinite}
+.hava .chip{position:absolute;font-size:13px;font-weight:600;color:#0b4a45;background:#fff;padding:7px 12px;border-radius:99px;box-shadow:0 8px 20px rgba(0,0,0,.2);white-space:nowrap;animation:chip 5s ease-in-out infinite}
+.hava .c1{left:-30px;top:70px}.hava .c2{right:-60px;top:190px;animation-delay:-1.6s}.hava .c3{left:-20px;bottom:30px;animation-delay:-3.2s}
+@keyframes chip{50%{transform:translateY(-8px) rotate(-2deg)}}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-7px)}}
+.hero .htxt>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .htxt>*:nth-child(2){animation-delay:.08s}.hero .htxt>*:nth-child(3){animation-delay:.16s}.hero .htxt>*:nth-child(4){animation-delay:.24s}.hero .htxt>*:nth-child(5){animation-delay:.32s}.hero .htxt>*:nth-child(6){animation-delay:.4s}
+.hava{animation:rise .9s cubic-bezier(.2,.7,.2,1) .2s both}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.hava{position:absolute;right:-6px;top:-8px;width:120px;height:140px;opacity:.95}.hava img{height:120px;bottom:0}.hava .glow{width:120px;height:120px}.hava .chip{display:none}.hero h1{padding-right:96px}.hero .eyebrow{font-size:10.5px}.hstats{gap:22px}.hstats b{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.hbg span,.hava img,.hava .chip{animation:none}.rw b{transition:none}}
+.intro .ava img,.hava img{-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}
 </style>
 
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-hi" hidden>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
 <div class="box">
-<h2 class="hi" id="intro-hi" data-split>Oi, pessoal! <span class="wave">👋🏽</span></h2>
-<p class="msg" data-split>Juntei aqui tudo o que a gente aprendeu neste ano, para nos ajudar a revisar.</p>
-<p class="msg" data-split>No começo era só para mim, mas decidi compartilhar com vocês.</p>
-<p class="msg" data-split>Fui efetivada recentemente como engenheira de software, então também juntei aqui algumas dicas que aprendi ao longo do ano no mercado de tecnologia.</p>
-<p class="msg" data-split>Espero que gostem!</p>
-<div class="sig fade">Yoyo</div>
-<div class="acts fade"><button class="go" type="button" id="intro-go">Abrir o caderno →</button><button class="skip" type="button" id="intro-skip">Pular</button></div>
-</div></div>
-<header class="hero pad"><div class="wrap">
-<h1>Caderno da faculdade</h1>
-<p>Engenharia de Software, 2026: as 8 disciplinas do ano, o que cada matéria ensina, prompts para estudar cada uma com IA, como isso aparece no mercado e dicas de quem já trabalha na área.</p>
+<div class="ava" aria-hidden="true"><div class="ring"></div><div class="bob">
+<img data-f="sorriso" src="data:image/webp;base64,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" alt="">
+</div><div class="burst"></div></div>
+<div class="chat">
+<h2 class="hi" id="intro-hi">Oi, pessoal! <span class="wave">👋🏽</span></h2>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="end"><div class="sig">Yoyo</div><button class="go" type="button" id="intro-go">Abrir o caderno →</button></div>
+</div></div></div>
+<header class="hero pad"><div class="hbg" aria-hidden="true"><span class="o1"></span><span class="o2"></span><span class="o3"></span></div><div class="wrap hgrid">
+<div class="htxt">
+<span class="eyebrow">Engenharia de Software · 2026</span>
+<h1>Caderno da <em>faculdade</em></h1>
+<p class="rot">Aqui você encontra <span class="rw" aria-live="polite"><b>as 8 matérias do ano</b><b>prompts para estudar com IA</b><b>ideias de projetos</b><b>dicas de carreira</b></span></p>
+<div class="hcta"><a class="hbtn" href="#sem1" data-goto="sem1">Começar pelas matérias</a><a class="hbtn ghost" href="#dicas" data-goto="dicas">Dicas de carreira</a></div>
+<div class="hstats"><div><b data-n="8">0</b><span>matérias</span></div><div><b data-n="15">0</b><span>prompts</span></div><div><b data-n="6">0</b><span>projetos</span></div></div>
 <button class="replay" type="button" id="replay">Ver a mensagem de abertura</button>
-<div class="year" id="year"></div>
-<div class="key"><span><i style="background:#9fe3d6"></i>1º semestre</span><span><i style="background:#fff"></i>2º semestre</span><span><i style="background:var(--coral)"></i>disciplina atual</span></div>
+</div>
+<div class="hava" aria-hidden="true"><div class="glow"></div><img id="hava-img" src="" alt=""><script>document.getElementById("hava-img").src=document.querySelector("#intro .ava img").src</script><span class="chip c1">📚 matérias</span><span class="chip c2">🤖 IA como professora</span><span class="chip c3">💡 projetos</span></div>
 </div></header>
 
 <nav class="tabs pad" aria-label="Seções"><div class="wrap">
@@ -242,14 +337,14 @@ section:not([hidden]) .grid2>*:nth-child(n+4),section:not([hidden]) .tips>*:nth-
 <section id="p-sem1" hidden>
 <div class="lead"><div><h2>1º semestre</h2><p>A base de quem constrói software pensando em quem vai usar: experiência do usuário, IA, protótipos e a primeira programação. Cada matéria tem um resumo dos conceitos e um prompt para a IA ser seu professor.</p></div>
 <div class="facts"><div class="fact"><b>4</b><span>disciplinas</span></div><div class="fact"><b>fev–jun</b><span>período</span></div></div></div>
-<div class="howto"><div class="ic" aria-hidden="true">🎓</div><div><h3>Use a IA como professor particular</h3><p>Cada matéria abaixo tem um <b>prompt pronto</b>. É só tocar em <b>Copiar o prompt</b> e colar no Claude (ou em outra IA, como ChatGPT ou Gemini). A IA vira seu professor daquela matéria: pergunta o seu nível, ensina um tema por vez com exemplos, passa exercícios e corrige, faz mini-simulados e no final te entrega um resumo.</p></div></div>
+<div class="howto"><div class="ic" aria-hidden="true">🎓</div><div><h3>Use a IA como professor particular</h3><p>Cada matéria abaixo tem um <b>prompt pronto</b>. É só tocar em <b>Copiar o prompt</b> e colar no Claude (ou em outra IA, como ChatGPT ou Gemini). A IA vira seu professor daquela matéria: pergunta se você quer um resumo rápido, uma explicação completa ou algo aprofundado e já começa a ensinar, um tema por vez. Ela também passa exercícios, corrige e pode até preparar um vídeo de 1 minuto no NotebookLM sobre cada tema.</p></div></div>
 <div class="discs" id="disc1"></div>
 </section>
 
 <section id="p-sem2" hidden>
 <div class="lead"><div><h2>2º semestre</h2><p>A camada de engenharia: design aplicado, como a tela é feita, como o algoritmo pensa e como os dados são guardados. Cada matéria tem um resumo dos conceitos e um prompt para a IA ser seu professor.</p></div>
 <div class="facts"><div class="fact"><b>4</b><span>disciplinas</span></div><div class="fact"><b>ago–dez</b><span>período</span></div></div></div>
-<div class="howto"><div class="ic" aria-hidden="true">🎓</div><div><h3>Use a IA como professor particular</h3><p>Cada matéria abaixo tem um <b>prompt pronto</b>. É só tocar em <b>Copiar o prompt</b> e colar no Claude (ou em outra IA, como ChatGPT ou Gemini). A IA vira seu professor daquela matéria: pergunta o seu nível, ensina um tema por vez com exemplos, passa exercícios e corrige, faz mini-simulados e no final te entrega um resumo.</p></div></div>
+<div class="howto"><div class="ic" aria-hidden="true">🎓</div><div><h3>Use a IA como professor particular</h3><p>Cada matéria abaixo tem um <b>prompt pronto</b>. É só tocar em <b>Copiar o prompt</b> e colar no Claude (ou em outra IA, como ChatGPT ou Gemini). A IA vira seu professor daquela matéria: pergunta se você quer um resumo rápido, uma explicação completa ou algo aprofundado e já começa a ensinar, um tema por vez. Ela também passa exercícios, corrige e pode até preparar um vídeo de 1 minuto no NotebookLM sobre cada tema.</p></div></div>
 <div class="discs" id="disc2"></div>
 </section>
 
@@ -260,7 +355,7 @@ section:not([hidden]) .grid2>*:nth-child(n+4),section:not([hidden]) .tips>*:nth-
 <p>No começo eu não sabia exatamente o que queria. Então criei um case completo, um sistema de monitoramento de risco operacional bancário, em que eu precisei fazer um pouco de cada coisa: front-end, back-end, banco de dados, análise de dados, machine learning e até um assistente com IA.</p>
 <p>Isso foi muito versátil. Como meu objetivo era entrar no mercado, qualquer vaga que aparecesse, de dados, back-end ou desenvolvimento, eu conseguia mostrar alguma parte desse projeto. Foi muito por causa dele que eu consegui minha primeira vaga de estágio no Itaú.</p>
 <div class="stack"><span>React</span><span>FastAPI</span><span>Python</span><span>PostgreSQL</span><span>Random Forest</span><span>Chatbot com IA</span><span>Deploy na Vercel</span></div>
-<p style="margin-top:14px"><a class="btn" href="https://monitoramentooperacional.vercel.app" target="_blank" rel="noopener">Ver o projeto funcionando</a> <a class="btn ghost" href="https://github.com/leticiagiovannalopez/monitoramento-risco-operacional" target="_blank" rel="noopener">Ver o código no GitHub</a></p>
+<p style="margin-top:14px"><a class="btn" href="https://github.com/leticiagiovannalopez/monitoramento-risco-operacional" target="_blank" rel="noopener">Ver o projeto no GitHub</a></p>
 </div>
 
 <div class="tips" style="margin-top:14px">
@@ -269,7 +364,7 @@ section:not([hidden]) .grid2>*:nth-child(n+4),section:not([hidden]) .tips>*:nth-
 <div class="tip"><h4>Comece a estudar AWS o quanto antes</h4><p>Cloud está em quase toda vaga de tecnologia hoje, e AWS é a mais pedida. Quanto antes você começar, melhor. Uma certificação de entrada, como a AWS Certified AI Practitioner ou a AWS Certified Cloud Practitioner, já é um baita diferencial no currículo de quem está buscando estágio ou a primeira vaga.</p></div>
 <div class="tip"><h4>Use a IA como professor particular</h4><p>Pergunte tudo, sempre: por que esse código funciona, o que esse erro quer dizer, como explicar esse conceito com um exemplo. Peça para ela te testar. Só não aceite a resposta sem entender.</p></div>
 <div class="tip"><h4>Não saber a stack no começo é normal</h4><p>É normal não ter certeza no início. Se ainda está em dúvida, um projeto que passa por várias áreas ajuda a descobrir do que você gosta. Se já sente uma tendência, vá mais fundo nela: eu sentia que gostava mais de back-end e de dados e fui me aprofundando nisso.</p></div>
-<div class="tip"><h4>Tenha uma apresentação da sua trajetória</h4><p>Leve para a entrevista uma apresentação curta sobre você e o seu projeto, mostrando o que aprendeu em cada experiência e por que está pronta para a vaga. Em "Currículo e entrevista" tem um prompt para montar a sua.</p></div>
+<div class="tip"><h4>Tenha uma apresentação da sua trajetória</h4><p>Leve para a entrevista uma apresentação curta sobre você e o seu projeto, mostrando o que aprendeu em cada experiência e por que está pronta para a vaga. Em "Currículo e entrevista" estão as duas que eu usei e a estratégia de cada uma.</p></div>
 </div>
 </section>
 
@@ -303,47 +398,17 @@ Depois, monte o currículo seguindo estas regras:
 No final, me entregue o currículo otimizado em PDF e uma lista curta do que eu ainda posso melhorar para ficar mais forte.</pre></div>
 </div>
 
-<div class="card story cv" style="margin-top:14px"><div><span class="pill">Apresentação para entrevista</span><h3>Leve a sua história, não só o currículo</h3>
-<p>O currículo mostra o que você fez. A apresentação mostra quem você é: o que aprendeu em cada experiência, como cada uma te preparou para a vaga e as situações que provam que você é capaz, resiliente e se adapta. Foi isso que fez diferença na minha contratação, mesmo com pouca experiência profissional.</p>
-<p>Copie o prompt e envie para o Claude <b style="color:var(--ink)">com o seu currículo atual anexado</b>. Ele vai te entrevistar sobre a sua trajetória e montar uma apresentação em HTML, com slides animados, para você mostrar na entrevista.</p><p><b style="color:var(--ink)">Só o prompt e o currículo já bastam.</b> Se quiser um visual parecido com uma das minhas apresentações abaixo, baixe e anexe também: o Claude usa ela só como referência de layout e efeitos, e o conteúdo continua sendo o seu.</p>
-<p style="margin-top:14px"><button class="btn ghost" data-copy="prompt2" type="button">Copiar o prompt</button></p>
-<p class="note" aria-live="polite"></p></div>
-<div class="promptbox"><pre id="prompt2">Quero criar uma apresentação curta sobre mim e a minha trajetória para mostrar em entrevistas de emprego em tecnologia. Anexei o meu currículo atual como base.
 
-Se eu também anexar uma apresentação de exemplo (um arquivo HTML), use ela só como referência de layout, ritmo, transições e efeitos. Não copie o conteúdo, os textos nem a trajetória da pessoa do exemplo: adapte a ideia para a minha história e para a vaga que eu busco. Pode mudar as cores para combinar comigo. Se eu não anexar exemplo, siga a estrutura sugerida abaixo.
-
-Importante: não quero o currículo transformado em slides. Quero uma apresentação que agregue valor ao currículo, contando a minha história e mostrando quem eu sou.
-
-Antes de criar, leia o meu currículo e me faça estas perguntas, uma por vez, esperando cada resposta:
-- Para qual vaga ou empresa é a apresentação? (Se tiver a descrição da vaga, vou colar.)
-- Qual é o meu projeto principal: o problema, o que eu construí, as tecnologias e o resultado?
-- Para cada experiência do currículo (trabalho, estágio, faculdade, projetos, trabalho voluntário, até fora da área): o que eu aprendi e como isso me preparou para essa vaga?
-- Quais situações da minha vida mostram que eu sou capaz, resiliente e me adapto a ambientes novos?
-- O que me motiva a trabalhar com tecnologia e onde eu quero chegar?
-
-Depois, monte a apresentação seguindo estas regras:
-- Entre 8 e 12 slides, num único arquivo HTML que abre no navegador.
-- Estrutura sugerida: capa com meu nome e a vaga; quem eu sou; minha trajetória em linha do tempo; o que cada experiência me ensinou; meu projeto principal (problema, solução, tecnologias, resultado e link); minhas competências técnicas e comportamentais; por que eu sou uma boa escolha para essa vaga; encerramento com contatos.
-- Cada slide com pouco texto: uma ideia principal e no máximo 3 ou 4 tópicos curtos.
-- Visual profissional e moderno, em tela cheia, com animações de transição entre slides e elementos entrando um a um, como no modo apresentação do PowerPoint.
-- Navegação pelas setas do teclado, por clique e por toque no celular, com indicador do número do slide.
-- Escolha a estratégia pelo meu momento: se eu tenho pouca ou nenhuma experiência na área, mostre as minhas soft skills pela trajetória (o que cada experiência me ensinou) e use o meu projeto como prova das hard skills; se eu já tenho experiência, seja mais técnica e direta, com entregas e resultados em número, como eu penso para resolver problemas e o meu próximo passo.
-- Use só informações verdadeiras que eu der. Não invente experiências, números ou resultados.
-
-No final, me entregue o arquivo HTML pronto e um roteiro curto do que falar em cada slide (de 3 a 5 minutos no total).</pre></div>
-</div>
-
-<div class="sec" style="margin-top:22px"><h3>Minhas apresentações</h3>
-<p style="margin:-4px 0 6px">As duas apresentações que eu usei de verdade: uma no estágio, quando eu tinha pouca experiência, e outra na efetivação, já com um ano de mercado. Elas servem para mostrar estrutura, layout e efeitos, não para copiar o conteúdo.</p>
-<p style="margin:0 0 14px"><b style="color:var(--ink)">Quer um visual parecido?</b> Escolha a que mais combina com o seu momento, toque em <b style="color:var(--ink)">Baixar</b> e anexe o arquivo junto com o prompt acima e o seu currículo.</p>
+<div class="sec" style="margin-top:22px"><h3>Apresentação para entrevista: leve a sua história, não só o currículo</h3>
+<p style="margin:-4px 0 6px">O currículo mostra o que você fez. A apresentação mostra quem você é: o que aprendeu em cada experiência e por que está pronta para a vaga. Aqui estão as duas que eu usei de verdade, uma no estágio, quando eu tinha pouca experiência, e outra na efetivação, já com um ano de mercado, junto com a estratégia por trás de cada uma. Use como inspiração para montar a sua, do seu jeito.</p>
+<p style="margin:0 0 14px">Se quiser, toque em <b style="color:var(--ink)">Baixar</b> para guardar e usar como referência.</p>
 <div class="exs">
-<div class="card"><span class="pill">Começando, pouca experiência</span><h4>Eu · entrevista do estágio</h4><p>A que eu usei quando tinha pouca experiência. Conta a minha história (origem e o que cada ano me ensinou) e termina no projeto pessoal que me ajudou a conseguir a vaga. Era um PowerPoint, recriado aqui com as mesmas transições.</p><p><a class="btn ghost" href="ap-leticia-estagio.html">Ver apresentação</a> <a class="btn ghost" href="ap-leticia-estagio-download.html" data-dl="Apresentacao_estagio_Yoyo.html">Baixar</a></p></div>
-<div class="card"><span class="pill">Já tem experiência na área</span><h4>Eu · efetivação em backend</h4><p>A minha apresentação para ser efetivada, com um ano de experiência. Por isso é mais técnica e direta: entregas, números e como eu investigo um problema em produção.</p><p><a class="btn ghost" href="ap-leticia.html">Ver apresentação</a> <a class="btn ghost" href="ap-leticia.html" data-dl="Apresentacao_efetivacao_Yoyo.html">Baixar</a></p></div>
+<div class="card"><span class="pill">Começando, pouca experiência</span><h4>Entrevista do estágio</h4><p>Foi a apresentação que eu usei quando ainda tinha pouca experiência. Ela conta a minha história, de onde eu vim e o que cada ano me ensinou, e termina no projeto pessoal que me ajudou a entrar na área.</p><p>Usei essa mesma apresentação duas vezes: quando eu ainda estava fora do banco e entrei em análise de dados, na área de operações de consórcio, e depois, quando quis mudar para engenharia de dados. Deu certo nas duas.</p><p><a class="btn ghost" href="ap-leticia-estagio.html">Ver apresentação</a> <a class="btn ghost" href="ap-leticia-estagio-download.html" data-dl="Apresentacao_estagio_Yoyo.html">Baixar</a></p></div>
+<div class="card"><span class="pill">Já tem experiência na área</span><h4>Efetivação em backend</h4><p>Essa foi a que eu levei para a efetivação, já com um ano de experiência. Ela é mais técnica e direta: mostra o que eu entreguei, os resultados e como eu investigo um problema em produção.</p><p>Ela não nasceu pronta. Ao longo de umas 10 entrevistas, fui percebendo onde eu ainda precisava crescer, o que ajustar na minha comunicação e como mostrar melhor o valor técnico das minhas entregas. Foi daí que veio a ideia de mostrar como eu trabalho: em vez de só listar o que fiz, eu explico, passo a passo, como investigo e resolvo um problema em produção.</p><p><a class="btn ghost" href="ap-leticia.html">Ver apresentação</a> <a class="btn ghost" href="ap-leticia.html" data-dl="Apresentacao_efetivacao_Yoyo.html">Baixar</a></p></div>
 </div></div>
-<div class="sec" style="margin-top:22px"><h3>A estratégia por trás de cada uma</h3>
+<div class="sec" style="margin-top:22px"><h3>O que eu destaquei em cada uma</h3>
 <div class="grid2 strat">
 <div class="card"><span class="pill">Estágio · pouca experiência</span><h4>Mostrar quem eu sou e provar com um projeto</h4>
-<p>Eu não tinha muita experiência em tecnologia. Então a apresentação não podia depender só dos cargos que eu tive: ela precisava mostrar que eu aprendo rápido e que sei fazer.</p>
 <ul>
 <li><b>Soft skills pela trajetória.</b> Cada ano virou uma habilidade: aprender inglês sozinha mostrou autonomia; ler a Bíblia inteira, disciplina; compartilhar conhecimento, liderança e comunicação; trabalhar com pessoas, livraria e audiovisual, trabalho em equipe.</li>
 <li><b>Resiliência desde a origem.</b> Ter chegado ao Brasil como criança estrangeira mostra adaptação a ambientes novos, que é o que todo estagiário enfrenta.</li>
@@ -351,15 +416,13 @@ No final, me entregue o arquivo HTML pronto e um roteiro curto do que falar em c
 <li><b>Fechamento confiante.</b> "Sua nova estagiária": terminar já se colocando na vaga.</li>
 </ul></div>
 <div class="card"><span class="pill">Efetivação · já entregando</span><h4>Mostrar o que eu entrego e como eu penso</h4>
-<p>Na efetivação eu não precisava mais provar potencial, e sim entrega. Por isso mudei a abordagem: menos história pessoal, mais técnica e direta.</p>
 <ul>
 <li><b>Resultado com número.</b> Cada entrega aparece com o impacto: custo reduzido, horas que viraram minutos, alertas criados, integrações em produção.</li>
 <li><b>Iniciativa própria.</b> Deixei claro que as entregas foram identificadas e feitas por mim, sem alguém pedindo. Isso mostra autonomia.</li>
-<li><b>Como eu penso.</b> Em vez de só listar tecnologias, mostrei o meu método para investigar um problema em produção. É o raciocínio de quem já resolve problema real.</li>
 <li><b>Para onde eu vou.</b> Terminei com o próximo passo (crescer em backend), mostrando direção, não só passado.</li>
 </ul></div>
 </div>
-<p class="note"><b>Resumindo:</b> com pouca experiência, mostre quem você é e prove com um projeto. Com experiência, mostre o que você entregou e como você pensa. O prompt acima já escolhe a estratégia de acordo com o seu momento.</p>
+<p class="note"><b>Resumindo:</b> com pouca experiência, mostre quem você é e prove com um projeto. Com experiência, mostre o que você entregou e como você pensa.</p>
 </div>
 
 <div class="grid2" style="margin-top:14px">
@@ -381,12 +444,11 @@ No final, me entregue o arquivo HTML pronto e um roteiro curto do que falar em c
 
 
 </div></main>
+<footer class="foot pad"><div class="wrap"><p class="sig">feito com carinho por</p><p class="name">Yoyo</p><div class="links"><a href="https://www.linkedin.com/in/leticiagiovannalopez" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>LinkedIn</a><a href="https://github.com/leticiagiovannalopez" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a></div></div></footer>
 <button class="guidebtn" id="guide" type="button">Guia do caderno</button>
 
 <script>
 {
-const year=[["fev","Interface e Jornada do Usuário","sem1",.55],["mar","Engenharia de Prompt e IA","sem1",.6],["abr","Prototipagem de Sistemas","sem1",.65],["mai–jun","Programação de Computadores","sem1",.75],["ago","Design Profissional","sem2",.7],["set","Front-End para Web","sem2",.85],["out","Algoritmos e Pensamento Comp.","sem2",.92],["nov–dez","Modelagem de Banco de Dados","sem2",1]];
-document.getElementById('year').innerHTML=year.map((y,i)=>`<button class="col ${i===year.length-1?'now':(y[2]==='sem1'?'':'deep')}" style="--i:${i}" data-go="${y[2]}" data-d="d${i}"><div class="bar" style="--h:${Math.round(y[3]*150)}px;--w:${Math.round(y[3]*100)}%"></div><small>${y[0]}</small><span>${y[1]}</span></button>`).join('');
 const disc=[
 [1,"Fev","Interface e Jornada do Usuário","Como a pessoa usa um sistema e onde ela trava.",["Personas","Mapa de jornada","Pontos de dor","Heurísticas de Nielsen","Acessibilidade (WCAG)","Teste de usabilidade"],"Mesmo no backend, uma mensagem de erro clara ou uma notificação na hora certa é experiência do usuário.",""],
 [1,"Mar","Engenharia de Prompt e Aplicações em IA","Como instruir modelos de IA e onde a IA entra em produtos.",["Estrutura de um bom prompt","Exemplos no prompt (few-shot)","Formato de saída","Alucinação e como reduzir","RAG","Agentes e automação"],"Empresas já usam IA para gerar testes, explicar código legado e documentar. Saber pedir bem faz diferença.",""],
@@ -396,30 +458,41 @@ const disc=[
 [2,"Set","Front-End para Web","Como uma página é estruturada, estilizada e ganha comportamento.",["HTML semântico","Seletores e especificidade do CSS","Flexbox e Grid","Responsividade","JavaScript: let, const, DOM e eventos","HTTPS e segurança na web"],"Layout responsivo, especificidade e escopo em JavaScript caem muito em testes técnicos.","com código em HTML, CSS e JavaScript"],
 [2,"Out","Algoritmos e Pensamento Computacional","Transformar um problema em passos lógicos, em linguagem C.",["Pensamento computacional","Tipos de dados em C","Decisão com if/else","Laços de repetição","Funções","Vetores e strings","Ponteiros","Ordenação"],"A lógica é a mesma em Java, Python ou C#: tipos, decisões e repetições estão em todo sistema.","com código em C"],
 [2,"Nov–dez","Modelagem de Banco de Dados","Do problema real ao banco funcionando.",["Minimundo e requisitos","Modelo conceitual, lógico e físico","DER e cardinalidades","Normalização (1FN, 2FN, 3FN)","SQL: CREATE, INSERT, UPDATE, DELETE","JOIN","Integridade referencial","LGPD"],"Entender o banco é entender as regras do negócio. Todo sistema guarda dados em algum lugar.","com exemplos em SQL (PostgreSQL)"]];
+const about={"Interface e Jornada do Usuário": ["Ensina a enxergar o sistema pelos olhos de quem usa. Antes de pensar em tela ou código, você aprende a entender quem é o usuário, o que ele quer fazer e onde ele se frustra no caminho. A matéria passa por personas, mapa de jornada, heurísticas de usabilidade e acessibilidade, que são as ferramentas para transformar essa observação em decisões de produto.", "Num app de banco, a jornada de \"fazer um Pix\" mostra que muita gente desiste na hora de confirmar a chave. Esse ponto de dor vira uma melhoria: mostrar o nome de quem vai receber antes de confirmar."], "Engenharia de Prompt e Aplicações em IA": ["Ensina a conversar com modelos de IA de um jeito que gere resultado útil, e mostra onde a IA entra nos produtos de verdade. Você aprende a montar um prompt com papel, contexto, tarefa e formato, a usar exemplos para guiar a resposta e a reduzir alucinações. Também vê como funcionam RAG e agentes, que estão por trás da maioria dos assistentes de IA das empresas.", "Um assistente interno que responde dúvidas sobre as políticas da empresa usa RAG: ele busca o documento certo e só então responde, citando a fonte, em vez de inventar."], "Prototipagem de Sistemas Computacionais": ["Ensina a testar uma ideia antes de gastar tempo programando. Você aprende a sair do rascunho no papel para wireframes, fluxos de tela e protótipos navegáveis, e a validar com usuários reais. A ideia central é errar barato: descobrir o problema no protótipo, e não depois que o sistema está pronto.", "Antes de construir um novo fluxo de cadastro, o time monta um protótipo no Figma, testa com cinco pessoas e descobre que ninguém entende um dos campos. A correção leva minutos, e não semanas."], "Programação de Computadores": ["É a base de tudo o que vem depois. Você aprende a pensar como o computador: guardar dados em variáveis, tomar decisões com condicionais, repetir tarefas com laços e organizar o código em funções. Mais do que decorar sintaxe, a matéria treina a lógica para quebrar um problema em passos que funcionam em qualquer linguagem.", "Um programa que lê as notas da turma, calcula a média de cada aluno e diz quem passou usa tudo da matéria junto: variáveis, laço para percorrer a lista, condicional para aprovar ou reprovar e uma função para calcular a média."], "Design Profissional": ["Ensina a apresentar qualquer trabalho com cara de profissional. Você aprende hierarquia visual, tipografia, cor, contraste, grid e consistência, que são os princípios que fazem uma tela, um slide ou um documento serem fáceis de ler. Não é sobre ser artista: é sobre guiar o olhar de quem vê para o que importa.", "Um dashboard com 20 números do mesmo tamanho confunde. Com hierarquia, o indicador principal fica grande no topo, os secundários menores abaixo e as cores destacam só o que precisa de atenção."], "Front-End para Web": ["Ensina como uma página da web é construída: o HTML dá a estrutura, o CSS dá a aparência e o JavaScript dá o comportamento. Você aprende HTML semântico, seletores e especificidade do CSS, layouts com Flexbox e Grid, sites responsivos e o básico de JavaScript para manipular a página. A matéria também mostra por que o HTTPS é essencial para a segurança na web.", "Uma página de login usa HTML para o formulário, CSS com Flexbox para centralizar tudo em qualquer tela e JavaScript para validar o e-mail antes de enviar. E tudo isso só é seguro trafegando por HTTPS."], "Algoritmos e Pensamento Computacional": ["Ensina a resolver problemas de forma lógica e a escrever a solução em linguagem C. Você aprende a decompor um problema, escolher os tipos de dados certos, usar decisões e repetições, organizar o código em funções e trabalhar com vetores, strings e ponteiros. É a matéria que mais treina o raciocínio que aparece em testes técnicos de entrevista.", "Um sistema de monitoramento compara o volume de transações de hoje com o de ontem, calcula a variação percentual e classifica em normal, atenção ou crítico. É um algoritmo com tipos, cálculo e decisão."], "Modelagem de Banco de Dados": ["Ensina a transformar um problema do mundo real em um banco de dados que funciona. Você aprende a levantar requisitos, desenhar o modelo conceitual com DER e cardinalidades, normalizar as tabelas para evitar redundância e escrever SQL para criar, inserir, consultar, atualizar e apagar dados. Também vê integridade referencial e LGPD, que garantem dados corretos e protegidos.", "Numa clínica, pacientes, médicos e consultas viram tabelas ligadas por chaves. Uma regra como \"um médico não pode ter duas consultas no mesmo horário\" vira uma restrição no próprio banco."]};
 const kc={"Interface e Jornada do Usuário": [["Persona", "Um retrato do usuário típico: objetivos, frustrações e contexto. Serve para decidir pensando em alguém real, e não em \"todo mundo\"."], ["Mapa de jornada", "As etapas que a pessoa percorre, o que ela sente em cada uma e onde trava. Os pontos de dor mostram o que melhorar primeiro."], ["Heurísticas de Nielsen", "Dez regras para avaliar uma interface, como mostrar o status do sistema, prevenir erros e falar a língua do usuário."], ["Acessibilidade", "Contraste suficiente, texto alternativo em imagens, navegação por teclado e leitor de tela. Pela WCAG, é requisito, não detalhe."]], "Engenharia de Prompt e Aplicações em IA": [["Anatomia de um bom prompt", "Papel, contexto, tarefa, restrições e formato de saída. Quanto mais específico, menos genérica a resposta."], ["Few-shot", "Dar exemplos de entrada e saída no prompt ensina o padrão que você quer melhor do que qualquer descrição."], ["Alucinação", "O modelo pode inventar com confiança. Reduza dando os dados no próprio prompt, pedindo fontes e permitindo que ele diga \"não sei\"."], ["RAG e agentes", "O RAG busca documentos relevantes e entrega ao modelo antes de ele responder. Agentes usam ferramentas e executam etapas sozinhos."]], "Prototipagem de Sistemas Computacionais": [["Wireframe", "O esqueleto da tela, sem cor nem estilo, para discutir estrutura e conteúdo antes do visual."], ["Baixa e alta fidelidade", "Baixa (papel, caixas cinza) é rápida para testar ideias. Alta (Figma, visual final) testa detalhes e interação."], ["Fluxo de telas", "O caminho do usuário de uma tela para outra, incluindo erros e casos alternativos. É onde aparecem os buracos da lógica."], ["Validar antes de codar", "Testar um protótipo com usuários custa horas. Corrigir depois de programar custa semanas."]], "Programação de Computadores": [["Variáveis e tipos", "Cada dado tem um tipo (inteiro, decimal, texto, booleano), e o tipo define o que dá para fazer com ele."], ["Condicionais e laços", "if/else decide o caminho; for e while repetem até uma condição mudar. Cuidado com o laço que nunca termina."], ["Funções", "Um bloco com nome que recebe entrada e devolve saída. Funções pequenas, com uma responsabilidade só, são fáceis de testar e reaproveitar."], ["Boas práticas", "Nomes que explicam o que a coisa é, código indentado, nada repetido e comentário só onde o porquê não é óbvio."]], "Design Profissional": [["Hierarquia visual", "Tamanho, peso, cor e posição dizem o que ler primeiro. Se tudo tem destaque, nada tem."], ["Tipografia", "No máximo duas fontes, tamanhos numa escala consistente e espaço confortável entre as linhas."], ["Cor e contraste", "Uma cor principal, uma de destaque e tons neutros. O texto precisa de contraste para ser lido por todo mundo."], ["Grid e alinhamento", "Colunas e margens consistentes deixam a página organizada, mesmo sem o leitor perceber por quê."]], "Front-End para Web": [["Grid para a página, Flexbox para os componentes", "Grid trabalha em duas dimensões (linhas e colunas); Flexbox, em uma. Grid é a planta da casa, Flexbox é a arrumação dos móveis de cada cômodo."], ["A tag certa diz o que o conteúdo é", "<code>article</code> é conteúdo que vive sozinho, <code>section</code> agrupa por tema e <code>div</code> não significa nada. Ajuda acessibilidade, SEO e manutenção."], ["Especificidade do CSS", "Inline &gt; ID &gt; classe &gt; elemento. A ordem no arquivo só desempata quando a especificidade é igual."], ["Escopo de bloco", "<code>var</code> vaza para a função inteira; <code>let</code> e <code>const</code> ficam presos às chaves. Use <code>const</code> por padrão e <code>let</code> só quando o valor muda."], ["HTTPS = criptografia + identidade", "O TLS cifra os dados no caminho e o certificado prova quem é o servidor. Sem isso, qualquer um no meio da rede lê ou altera a comunicação."]], "Algoritmos e Pensamento Computacional": [["Pensamento computacional", "Decompor o problema, achar padrões, abstrair o que não importa e só então escrever o algoritmo. Vale para qualquer linguagem."], ["O tipo errado quebra a conta", "Em C, dividir dois <code>int</code> descarta a parte decimal: <code>5/2</code> dá 2. Para percentuais, pelo menos um lado precisa ser <code>float</code>."], ["Variação percentual", "<code>(novo − antigo) / antigo × 100</code>. Sempre trate o caso em que o valor antigo é zero, senão a divisão estoura."], ["Faixas sem buraco", "Num <code>if/else if</code>, cada faixa começa onde a anterior termina, e a ordem das condições importa."], ["Ponteiros", "Guardam o endereço de memória de uma variável. É o que permite uma função alterar o valor original, e não uma cópia."]], "Modelagem de Banco de Dados": [["Três níveis de modelo", "Conceitual (o negócio), lógico (tabelas e chaves) e físico (o SGBD escolhido, com tipos e índices)."], ["DER e cardinalidade", "1:1, 1:N e N:N. A chave estrangeira fica do lado N, e um N:N vira uma tabela associativa."], ["Normalização", "1FN: valores atômicos. 2FN: sem dependência parcial. 3FN: sem dependência transitiva. O objetivo é eliminar redundância."], ["Regras de negócio no banco", "UNIQUE, NOT NULL, FK e CHECK fazem o próprio banco barrar dado errado. Ex.: um médico não pode ter duas consultas no mesmo horário."], ["SQL na ordem certa", "Crie e insira primeiro as tabelas independentes. UPDATE e DELETE sempre com WHERE, testado antes num SELECT."], ["LGPD", "Colete só o necessário (minimização) e proteja dado pessoal. É critério real de revisão em bancos, saúde e telecom."]]};
 const study=d=>`Quero que você seja meu professor particular de ${d[2]}, uma disciplina do curso de Engenharia de Software.
 
 Os temas que eu preciso aprender são:
 ${d[4].map(t=>'- '+t).join('\n')}
 
-Antes de começar, me pergunte:
-- Qual é o meu nível atual nesse assunto.
-- Quanto tempo eu tenho por dia para estudar.
-- Se estou estudando para uma prova, para o trabalho ou por interesse.
+Não faça uma entrevista antes de começar. Me pergunte só uma coisa: como eu prefiro aprender esse conteúdo.
+1. Resumo rápido: o essencial de cada tema em poucas linhas.
+2. Explicação completa: cada tema com exemplos e um exercício.
+3. Aprofundado: detalhes, casos reais do mercado e exercícios mais desafiadores.
 
-Depois, siga estas regras:
-- Ensine um tema por vez, na ordem que fizer mais sentido, e espere eu dizer que entendi antes de avançar.
+Assim que eu responder, comece a ensinar pelo primeiro tema, seguindo estas regras:
+- Ensine um tema por vez, na ordem que fizer mais sentido.
 - Explique com linguagem simples, analogias do dia a dia e exemplos práticos${d[6]?', '+d[6]:''}.
-- Depois de cada tema, me passe um exercício curto. Corrija a minha resposta explicando o erro, sem me dar a resposta pronta logo de cara.
-- Mostre como cada tema aparece no mercado de trabalho, em empresas de verdade.
-- A cada três temas, faça um mini-simulado de múltipla escolha, como numa prova.
-- Se eu errar, volte no ponto e explique de outro jeito.
+- Mostre como o tema aparece no mercado de trabalho, em empresas de verdade.
+- Quando eu fizer um exercício, corrija explicando o erro, sem me dar a resposta pronta logo de cara. Se eu errar, explique de outro jeito.
+- Eu posso mudar o nível a qualquer momento, pedindo para resumir ou para aprofundar.
 
-No final, me entregue um resumo de uma página com o que eu preciso lembrar.`;
+No fim de cada tema, me pergunte o que eu quero fazer:
+a) Seguir para o próximo tema.
+b) Aprofundar mais nesse tema.
+c) Fazer um exercício ou um mini-simulado.
+d) Gerar um vídeo de 1 minuto no NotebookLM sobre o tema.
+
+Se eu escolher o vídeo, me entregue duas coisas:
+- Um texto-fonte curto e bem organizado sobre o tema, para eu colar como fonte no NotebookLM.
+- Um pedido pronto para eu colar na personalização da visão geral em vídeo, pedindo um vídeo curto, de cerca de 1 minuto, em português, explicando o tema de forma simples e com um exemplo.
+
+No final da matéria, me entregue um resumo de uma página com o que eu preciso lembrar.`;
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const dcard=(d,i)=>`<div class="card proj" id="d${i}"><span class="pill">${d[1]}</span><h4>${d[2]}</h4><p>${d[3]}</p><div class="meta">${d[4].map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="kc">${(kc[d[2]]||[]).map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div><p class="mk"><b style="color:var(--coralink)">No mercado:</b> ${d[5]}</p><details><summary>Ver o prompt</summary><div class="promptbox"><pre id="ds${i}">${esc(study(d))}</pre></div></details><div class="row"><button class="btn ghost" data-copy="ds${i}" type="button">Copiar o prompt</button><span class="note" aria-live="polite"></span></div></div>`;
+const dcard=(d,i)=>`<div class="card proj disc" id="d${i}"><div class="dhead"><span class="pill">${d[1]}</span><span class="cnt">${(kc[d[2]]||[]).length} conceitos</span></div><h4>${d[2]}</h4><p class="ab">${(about[d[2]]||[d[3]])[0]}</p><div class="meta">${d[4].map(t=>`<span>${esc(t)}</span>`).join('')}</div><button class="tog" type="button" aria-expanded="false" aria-controls="m${i}"><span>Ver conceitos, exemplo e prompt</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="more" id="m${i}"><div class="inner"><div class="kc">${(kc[d[2]]||[]).map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>${about[d[2]]?`<p class="np"><b>Na prática:</b> ${about[d[2]][1]}</p>`:''}<p class="mk"><b style="color:var(--coralink)">No mercado:</b> ${d[5]}</p><details><summary>Ver o prompt</summary><div class="promptbox"><pre id="ds${i}">${esc(study(d))}</pre></div></details><div class="row"><button class="btn ghost" data-copy="ds${i}" type="button">Copiar o prompt</button><span class="note" aria-live="polite"></span></div></div></div></div>`;
 document.getElementById('disc1').innerHTML=disc.map((d,i)=>d[0]===1?dcard(d,i):'').join('');
 document.getElementById('disc2').innerHTML=disc.map((d,i)=>d[0]===2?dcard(d,i):'').join('');
+document.querySelectorAll('.disc .tog').forEach(t=>t.onclick=()=>{const c=t.closest('.disc'),o=!c.classList.contains('open');c.classList.toggle('open',o);t.setAttribute('aria-expanded',o);t.querySelector('span').textContent=o?'Recolher':'Ver conceitos, exemplo e prompt';if(!o)c.scrollIntoView({block:'nearest',behavior:'smooth'})});
 const projs=[
 ["Controle financeiro com IA","Um app para a pessoa registrar gastos, que categoriza cada despesa automaticamente com machine learning e responde perguntas como \"quanto gastei com comida este mês?\" por um chatbot.",["React","FastAPI ou Spring Boot","PostgreSQL","scikit-learn","LLM"],"Back-end, dados e IA"],
 ["Detector de fraudes em transações","Gerar transações sintéticas, treinar um modelo que marca as suspeitas, expor o resultado numa API e mostrar um painel com alertas e métricas do modelo.",["Python","Pandas","Random Forest ou XGBoost","FastAPI","Dashboard em React"],"Dados e machine learning"],
@@ -433,12 +506,9 @@ Projeto: ${p[0]}
 Ideia: ${p[1]}
 Stack sugerida (podemos ajustar): ${p[2].join(', ')}
 
-Antes de começar, me faça estas perguntas, uma por vez:
-- Qual é o meu nível atual e quais linguagens e ferramentas eu já conheço?
-- Quanto tempo por semana eu tenho para o projeto?
-- Para que tipo de vaga eu quero usar esse projeto (back-end, front-end, dados, IA)?
+Não faça uma entrevista antes de começar. Me pergunte só quais linguagens e ferramentas eu já conheço (pode ser "nenhuma"), para ajustar a stack, e já comece pela etapa 1.
 
-Depois, me guie em etapas, uma de cada vez, só avançando quando eu disser que terminei:
+Me guie nestas etapas, uma de cada vez:
 1. Problema e requisitos: quem usa o sistema, funcionalidades do MVP e o que fica para depois.
 2. Arquitetura: um diagrama simples (em texto ou Mermaid) com as partes do sistema e como elas conversam, explicando por que cada parte existe.
 3. Stack: confirme ou ajuste a stack para o meu nível, justificando cada escolha e as alternativas.
@@ -447,6 +517,12 @@ Depois, me guie em etapas, uma de cada vez, só avançando quando eu disser que 
 6. Desenvolvimento: divida em tarefas pequenas. Para cada uma, explique o conceito, me deixe tentar escrever o código e revise o que eu fizer, apontando erros e boas práticas.
 7. Testes e qualidade: quais testes escrever e como organizar o código.
 8. Deploy gratuito, README bem escrito e como eu explico esse projeto em 2 minutos numa entrevista.
+
+No fim de cada etapa, me pergunte o que eu quero fazer:
+a) Seguir para a próxima etapa.
+b) Aprofundar mais nessa etapa.
+c) Fazer um exercício ou mandar meu código para revisão.
+d) Gerar um vídeo de 1 minuto no NotebookLM explicando o conceito principal da etapa. Nesse caso, me entregue um texto-fonte curto para colar no NotebookLM e um pedido pronto para a personalização da visão geral em vídeo.
 
 Regras:
 - Explique sempre o porquê de cada decisão, com exemplos simples.
@@ -464,36 +540,36 @@ subs.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{location.hash=b.dataset.
 const last={materias:'sem1',carreira:'dicas'};
 document.querySelectorAll('.grp').forEach(b=>b.onclick=()=>{const g=b.dataset.g;location.hash=last[g]||groups[g][0][0];scrollTo({top:document.querySelector('main').offsetTop-80,behavior:'smooth'})});
 addEventListener('hashchange',()=>{const t=location.hash.slice(1),g=groupOf(t);if(g&&groups[g].length>1)last[g]=t});
-document.querySelectorAll('.col').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go;show(b.dataset.go);setTimeout(()=>{const c=document.getElementById(b.dataset.d);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600)}},60)});
 const copyTo=async(id,msg)=>{try{await navigator.clipboard.writeText(document.getElementById(id).textContent);msg.textContent='Prompt copiado. Agora é só colar no Claude junto com os anexos.'}catch(e){msg.textContent='Não deu para copiar automaticamente. Selecione o texto do prompt e copie manualmente.'}};
 document.getElementById('copy').onclick=()=>copyTo('prompt',document.getElementById('copied'));
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyTo(b.dataset.copy,b.closest('div').querySelector('.note')));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 document.querySelectorAll('[data-goto]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>scrollTo({top:document.querySelector('main').offsetTop-80,behavior:'smooth'}),30)));
 show(location.hash.slice(1));
+(()=>{const ws=[...document.querySelectorAll('.rw b')];let k=0;if(!ws.length)return;ws[0].classList.add('on');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(()=>{const a=ws[k];k=(k+1)%ws.length;const b=ws[k];a.classList.remove('on');a.classList.add('off');b.classList.remove('off');void b.offsetWidth;b.classList.add('on');setTimeout(()=>a.classList.remove('off'),650)},2600)})();
+(()=>{const ns=document.querySelectorAll('.hstats b[data-n]');const run=()=>ns.forEach(n=>{const to=+n.dataset.n;let v=0;const st=performance.now();const f=t=>{const p=Math.min(1,(t-st)/1100);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});setTimeout(run,500)})();
 document.querySelectorAll('a[href^="ap-"]:not([data-dl])').forEach(a=>a.addEventListener('click',()=>{try{sessionStorage.setItem('caderno-pos',JSON.stringify({t:location.hash.slice(1)||'mercado',y:scrollY}))}catch(e){}}));
 (()=>{let p=null;try{p=JSON.parse(sessionStorage.getItem('caderno-pos')||'null');sessionStorage.removeItem('caderno-pos')}catch(e){}if(!p)return;if(p.t&&location.hash.slice(1)!==p.t){history.replaceState(null,'','#'+p.t);show(p.t)}const go=()=>scrollTo(0,p.y);requestAnimationFrame(go);setTimeout(go,120);setTimeout(go,400)})();
 const steps=[
 [null,null,'Bem-vindo ao caderno','Um resumo do ano de Engenharia de Software: matérias, prompts de estudo, projetos e dicas de carreira. Leva 30 segundos para conhecer.'],
-['#year',null,'A linha do ano','As 8 disciplinas de 2026, de fevereiro a dezembro. Toque em qualquer uma para ir direto para o resumo dela.'],
 ['[data-g=materias]','sem1','Matérias','As 8 disciplinas do ano, cada uma com um resumo, os temas principais, onde aparece no mercado e um prompt para a IA te ensinar.'],
 ['#subs','sem1','Escolha o semestre','Troque entre o 1º e o 2º semestre aqui.'],
-['[data-g=carreira]','dicas','Carreira','Minha história e dicas de quem já trabalha na área, além do meu currículo de exemplo e prompts para montar o seu currículo e a sua apresentação.'],
+['[data-g=carreira]','dicas','Carreira','Minha história e dicas de quem já trabalha na área, além do meu currículo de exemplo, um prompt para melhorar o seu e as minhas apresentações de entrevista.'],
 ['[data-g=projetos]','projetos','Projetos','Seis ideias de projeto de portfólio, cada uma com um prompt para o Claude ser seu professor da arquitetura até o deploy.']];
 let k=0,tour=null;
-const close=()=>{if(tour){tour.remove();tour=null}try{localStorage.setItem('caderno-guia','1')}catch(e){}};
+const close=()=>{document.body.classList.remove('touring');if(tour){tour.remove();tour=null}try{localStorage.setItem('caderno-guia','1')}catch(e){}};
 const place=()=>{const [sel,tab,t,p]=steps[k];if(tab)show(tab);const spot=tour.querySelector('.spot'),card=tour.querySelector('.tcard');
 card.querySelector('h4').textContent=t;card.querySelector('p').textContent=p;
 card.querySelector('.dots').innerHTML=steps.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('');
 card.querySelector('.prev').hidden=k===0;card.querySelector('.next').textContent=k===steps.length-1?'Começar':'Próximo';
 const el=sel&&document.querySelector(sel);
-if(!el){spot.style.cssText='left:50%;top:50%;width:0;height:0';card.style.left=Math.max(16,(innerWidth-card.offsetWidth)/2)+'px';card.style.top=Math.max(16,(innerHeight-card.offsetHeight)/2)+'px';return}
+if(!el){card.classList.remove('up');spot.style.cssText='left:50%;top:50%;width:0;height:0';card.style.left=Math.max(16,(innerWidth-card.offsetWidth)/2)+'px';card.style.top=Math.max(16,(innerHeight-card.offsetHeight)/2)+'px';return}
 if(el.closest('.tabs')){if(getComputedStyle(el.closest('.groups')||el).position!=='fixed')document.querySelector('.tabs').scrollIntoView({block:'start'})}else el.scrollIntoView({block:'center'});
-requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),m=6;spot.style.cssText=`left:${r.left-m}px;top:${r.top-m}px;width:${r.width+2*m}px;height:${r.height+2*m}px`;
+requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),m=6;card.classList.toggle('up',innerWidth<=600&&r.top+r.height/2>innerHeight/2);spot.style.cssText=`left:${r.left-m}px;top:${r.top-m}px;width:${r.width+2*m}px;height:${r.height+2*m}px`;
 const below=r.bottom+14+card.offsetHeight<innerHeight;card.style.top=(below?r.bottom+14:Math.max(16,r.top-14-card.offsetHeight))+'px';card.style.left=Math.min(Math.max(16,r.left),innerWidth-card.offsetWidth-16)+'px'})};
 const open=()=>{k=0;close();tour=document.createElement('div');tour.className='tour';tour.setAttribute('role','dialog');tour.setAttribute('aria-label','Guia do caderno');
 tour.innerHTML='<div class="shade"></div><div class="spot"></div><div class="tcard"><h4></h4><p></p><div class="tnav"><div class="dots"></div><button class="skip" type="button">Pular</button><button class="prev" type="button">Voltar</button><button class="next" type="button">Próximo</button></div></div>';
-document.body.appendChild(tour);
+document.body.appendChild(tour);document.body.classList.add('touring');
 tour.querySelector('.skip').onclick=close;tour.querySelector('.shade').onclick=close;
 tour.querySelector('.prev').onclick=()=>{k=Math.max(0,k-1);place()};
 tour.querySelector('.next').onclick=()=>{if(k===steps.length-1){close();show('sem1');scrollTo({top:0,behavior:'smooth'});return}k++;place()};
@@ -503,12 +579,29 @@ addEventListener('keydown',e=>{if(!tour)return;if(e.key==='Escape')close();if(e.
 document.getElementById('guide').onclick=open;
 let seen=false;try{seen=localStorage.getItem('caderno-guia')==='1'}catch(e){}
 const intro=document.getElementById('intro');
-let wi=0;intro.querySelectorAll('[data-split]').forEach(el=>{const nodes=[...el.childNodes];el.textContent='';nodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){el.append(w);return}const sp=document.createElement('span');sp.className='w';sp.style.setProperty('--d',300+wi*55);wi++;sp.textContent=w;el.append(sp)})}else{n.classList.add('w');n.style.setProperty('--d',300+wi*55);wi++;el.append(n)}});wi+=4});
-intro.querySelectorAll('.fade').forEach((el,k)=>el.style.setProperty('--d',300+wi*55+200+k*250));
-const playIntro=()=>{intro.hidden=false;intro.classList.remove('out','play');void intro.offsetWidth;intro.classList.add('play');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('intro-go').focus({preventScroll:true}),400)};
-const endIntro=()=>{if(intro.hidden)return;intro.classList.add('out');document.body.style.overflow='';try{localStorage.setItem('caderno-intro','1')}catch(e){}setTimeout(()=>{intro.hidden=true;let s2=false;try{s2=localStorage.getItem('caderno-guia')==='1'}catch(e){}if(!s2)open()},700)};
-document.getElementById('intro-go').onclick=endIntro;document.getElementById('intro-skip').onclick=endIntro;
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!intro.hidden)endIntro()});
+const msgsEl=document.getElementById('msgs'),endEl=intro.querySelector('.end');
+const introSteps=[["sorriso",null],["sorriso","Juntei aqui tudo o que a gente aprendeu neste ano, para nos ajudar a revisar."],["sorriso","No começo era só para mim, mas decidi compartilhar com vocês."],["sorriso","Como eu já trabalho na área e consegui pegar um pouquinho de experiência, aproveitei para deixar aqui algumas dicas do mercado de tecnologia."],["sorriso","Espero que gostem! 💚"]];
+let introTimers=[];const later=(f,ms)=>introTimers.push(setTimeout(f,ms));
+const face=f=>intro.querySelectorAll('.ava img').forEach(im=>{const on=im.dataset.f===f;if(on&&im.classList.contains('on'))return;if(on){void im.offsetWidth}im.classList.toggle('on',on)});
+const resetFace=()=>intro.querySelectorAll('.ava img').forEach(im=>im.classList.remove('on'));
+const burst=()=>{const b=intro.querySelector('.burst');b.innerHTML='';const cols=['#ff8a6b','#9fe3d6','#ffffff','#ffd166','#1f8f7f'];for(let k=0;k<26;k++){const i=document.createElement('i');const ang=Math.random()*Math.PI*2,dist=70+Math.random()*90;i.style.cssText=`background:${cols[k%5]};--x:${Math.cos(ang)*dist}px;--y:${Math.sin(ang)*dist-30}px;--r:${Math.random()*540-270}deg;animation-delay:${Math.random()*.12}s`;b.appendChild(i)}};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finishIntro=()=>{introTimers.forEach(clearTimeout);introTimers=[];msgsEl.innerHTML='';introSteps.forEach(st=>{if(st[1]){const d=document.createElement('div');d.className='bub';d.style.animation='none';d.textContent=st[1];msgsEl.appendChild(d)}});face('sorriso');endEl.classList.add('show')};
+const runIntro=()=>{introTimers.forEach(clearTimeout);introTimers=[];msgsEl.innerHTML='';endEl.classList.remove('show');if(reduced){finishIntro();return}
+  let t=200;resetFace();void intro.offsetWidth;face('sorriso');
+  introSteps.forEach((st,k)=>{if(!st[1])return;
+    t+=k===1?500:0;
+    const tt=t;later(()=>{face(st[0]);const d=document.createElement('div');d.className='bub';d.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';msgsEl.appendChild(d)},tt);
+    t+=350;later(()=>{const d=msgsEl.lastElementChild;if(d){d.textContent=st[1];d.style.animation='none';void d.offsetWidth;d.style.animation=''}},t);
+    t+=st[1].length>100?1100:650;
+  });
+  later(()=>{face('sorriso');endEl.classList.add('show');document.getElementById('intro-go').focus({preventScroll:true})},t+200);
+};
+const playIntro=()=>{intro.hidden=false;intro.classList.remove('out','play');void intro.offsetWidth;intro.classList.add('play');document.body.style.overflow='hidden';runIntro()};
+
+const endIntro=()=>{if(intro.hidden)return;introTimers.forEach(clearTimeout);intro.classList.add('out');document.body.style.overflow='';try{localStorage.setItem('caderno-intro','1')}catch(e){}setTimeout(()=>{intro.hidden=true;let s2=false;try{s2=localStorage.getItem('caderno-guia')==='1'}catch(e){}if(!s2)open()},700)};
+document.getElementById('intro-go').onclick=endIntro;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!intro.hidden&&endEl.classList.contains('show'))endIntro()});
 document.getElementById('replay').onclick=playIntro;
 let seenIntro=false;try{seenIntro=localStorage.getItem('caderno-intro')==='1'}catch(e){}
 if(!location.hash&&!seenIntro)playIntro();else if(!seen&&!location.hash)setTimeout(open,1500);

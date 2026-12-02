@@ -559,7 +559,7 @@ addEventListener('resize',fit);addEventListener('DOMContentLoaded',fit);addEvent
           <div>
             <p class="small">O que aprendi por conta própria</p>
             <div class="tags"><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">Java</span></div>
-            <p class="small" style="margin-top:22px">Primeira experiência: desenvolvedora full stack na Dexos, meu primeiro contato com esse mundo</p>
+            <p class="small" style="margin-top:22px">Primeira experiência: desenvolvedora na Dexos, meu primeiro contato com esse mundo</p>
             <div class="tags"><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">Vue.js</span><span class="tag">Vuetify</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Docker</span></div>
           </div>
         </div>
@@ -776,6 +776,6 @@ addEventListener('resize',fit);addEventListener('DOMContentLoaded',fit);addEvent
 </script>
 
 
-<a id="voltar-caderno" href="/#mercado" style="position:fixed;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));z-index:2147483647;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(20,20,26,.78);color:#fff;border:1px solid rgba(255,255,255,.22);font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .4s">&larr; Voltar ao caderno</a>
+<a id="voltar-caderno" href="./#mercado" style="position:fixed;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));z-index:2147483647;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(20,20,26,.78);color:#fff;border:1px solid rgba(255,255,255,.22);font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .4s">&larr; Voltar ao caderno</a>
 <script>(function(){var a=document.getElementById('voltar-caderno');var cameFromCaderno=false;try{cameFromCaderno=sessionStorage.getItem('caderno-pos')!==null}catch(e){}a.addEventListener('click',function(e){if(cameFromCaderno&&history.length>1){e.preventDefault();history.back()}});['click','mousedown','touchstart','touchend','pointerdown','pointerup'].forEach(function(t){a.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});var t;function w(){a.style.opacity=1;clearTimeout(t);t=setTimeout(function(){a.style.opacity=.35},3000)}['mousemove','touchstart','keydown'].forEach(function(e){addEventListener(e,w,{passive:true})});w();})();</script>
 </body></html>
